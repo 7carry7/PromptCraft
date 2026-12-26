@@ -1,0 +1,13 @@
+ppt:
+  pages: 8
+  language: zh
+  aspect_ratio: '16:9'
+  style: 白底深色字，深蓝标出关键路径，图表优先
+  target_profile: generic_ppt_zh
+ad_video:
+  duration_s: 15
+  shot_count: 3
+  language: zh
+  aspect_ratio: '9:16'
+  style: 干净自然
+  target_profile: generic_video_zh

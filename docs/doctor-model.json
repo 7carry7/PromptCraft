@@ -1,0 +1,24 @@
+{
+  "python": "3.11.18",
+  "platform": "Windows",
+  "python_ok": true,
+  "packages": {
+    "gradio": "6.5.1",
+    "pydantic": "2.11.10",
+    "PyYAML": "6.0.5",
+    "pytest": "8.4.2"
+  },
+  "writable": {
+    "hf": true,
+    "tmp": true,
+    "runs": true
+  },
+  "gpu": {
+    "cuda": true,
+    "bf16": true,
+    "torch": "2.10.0+cu128",
+    "runtime": "12.8"
+  },
+  "ok": true,
+  "features": "B1 离线生成、局部编辑、网页与导出可用，无需 GPU 或模型"
+}

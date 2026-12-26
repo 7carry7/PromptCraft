@@ -1,0 +1,64 @@
+body, .gradio-container, gradio-app {background: #f7f8fc !important;}
+.gradio-container {max-width:none!important;padding:0!important}
+footer {display:none!important}
+#pc {color:#202138; font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif; min-height:100vh; background:radial-gradient(ellipse 54% 460px at 50% 32%,#eeecff 0%,transparent 100%)}
+#pc * {box-sizing:border-box}
+#pc [hidden] {display:none!important}
+#pc header,#pc .row,#pc nav,#pc button,#pc .brand,#pc .local {display:flex;align-items:center;gap:10px}
+#pc header {height:76px;padding:0 5%;gap:20px}
+#pc .brand {margin-right:auto;font:700 21px system-ui;letter-spacing:-.8px}
+#pc .brand svg {width:33px;height:33px}
+#pc .local {font-size:13px;color:#676b81;gap:7px}
+#pc .local i {background:#21af84;width:7px;height:7px;border-radius:50%}
+#pc .row {flex-wrap:wrap}
+#pc .grow {flex:1}
+#pc .work {width:min(824px,93%);margin:auto;padding-bottom:80px}
+#pc .hero {text-align:center;padding:clamp(38px,9vh,130px) 0 32px}
+#pc .flight {width:220px;display:block;margin:auto}
+#pc h1 {font-size:clamp(28px,4vw,38px);font-weight:700;letter-spacing:1px;line-height:1.4;margin:12px 0 0;color:#202138}
+#pc h2,#pc h3 {font-weight:650; font-size:19px;margin:0;color:#242742}
+#pc h3 {font-size:16px}
+#pc nav {gap:8px;margin:0 auto 22px;width:fit-content;background:#e8e8f3;padding:5px;border-radius:16px}
+#pc button {cursor:pointer;border-radius:11px;background:#f0f1f8;color:#444963;font-size:14px;justify-content:center;padding:9px 15px;line-height:1.55;font-weight:500;border:none;transition:background .15s}
+#pc button:hover {background:#e5e5f6;color:#5241d8}
+#pc button:disabled {opacity:.45;cursor:default}
+#pc button svg {width:19px;height:19px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#pc nav button {width:132px;font-size:15px;background:transparent}
+#pc nav button[aria-pressed=true] {background:white;color:#5341dc;box-shadow:0 2px 6px #39396c15;font-weight:600}
+#pc button.quiet {background:transparent;padding:8px;color:#60657d}
+#pc button.quiet:hover {color:#5545ec;background:#eeeefa}
+#pc button.primary {background:#5948eb;color:white;box-shadow:0 3px 8px #5545ec25}
+#pc button.primary:hover {background:#4636cf}
+#pc #generate {padding:12px 23px;font-size:16px;gap:16px}
+#pc .sheet,#pc dialog {background:#fff;border-radius:22px;border:1px solid #dedfec;box-shadow:0 10px 32px #3f3b8910;padding:26px;margin-top:18px;color:inherit}
+#pc .composer {padding:22px}
+#pc .composer:focus-within {border-color:#b0a8f6}
+#pc textarea,#pc input:not([type=checkbox]),#pc select {display:block;width:100%;color:#252944;background:#fafafe;border:1px solid #dddfea;border-radius:10px;line-height:1.7;resize:vertical;padding:10px;font:inherit;margin:5px 0 13px;box-shadow:none}
+#pc textarea#brief {background:transparent;border:none;font-size:17px;line-height:1.9;padding:2px 6px;outline:none;min-height:132px}
+#pc ::placeholder {color:#8c90a8;opacity:1}
+#pc label,#pc small {font-size:14px;color:#565c74;display:block}
+#pc small {font-size:13px;margin-top:8px}
+#pc input[type=checkbox] {accent-color:#5948eb;margin-right:7px;vertical-align:middle}
+#pc .grid {display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px}
+#pc .privacy,#pc #options,#pc details,#pc .part,#pc .exports,#pc #items>div {margin-top:18px;border-top:1px solid #ebedf6;padding-top:16px}
+#pc summary {cursor:pointer;color:#5445cf;font-weight:600;list-style:inside disclosure-closed}
+#pc details[open]>summary {list-style-type:disclosure-open;margin-bottom:12px}
+#pc pre,#pc #notes {white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;line-height:1.9;color:#37394e;background:none;padding:0;margin:12px 0}
+#pc #notes,#pc #message {font-size:14px;padding:12px 15px;border-radius:12px;background:#f3f2ff;color:#534c91}
+#pc #message {margin-top:16px;position:sticky;top:8px;z-index:3;box-shadow:0 3px 10px #34376c12}
+#pc #choices,#pc #editor .row {margin:12px 0}
+#pc .before,#pc .after {background:#fff0ed;padding:12px;border-radius:10px}
+#pc .after {background:#e6f9f2}
+#pc dialog {margin:auto;width:min(660px,92%);max-height:86vh}
+#pc dialog::backdrop {background:#1b173a55;backdrop-filter:blur(4px)}
+@media(max-width:600px){
+ #pc header {padding:0 12px;gap:6px;height:60px}
+ #pc .local {display:none}
+ #pc .grid {grid-template-columns:repeat(2,1fr)}
+ #pc .sheet {padding:16px}
+ #pc .hero {padding:25px 0}
+ #pc .flight {width:170px}
+ #pc #generate {padding:11px 15px;gap:7px}
+ #pc #brief {font-size:16px!important}
+ #pc button {padding:8px 10px}
+}

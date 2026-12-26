@@ -1,0 +1,79 @@
+<main id="pc">
+  <header>
+    <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#5545ec"/><path d="M7 9h14l4 5H11zm0 8h14l4 5H11z" fill="white"/><path d="M11 14v3h10l4-3z" fill="#b9afff"/></svg>PromptCraft</div>
+    <span class="local"><i></i>本地运行</span>
+    <button id="records" class="quiet"><svg viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2"/></svg>历史记录</button>
+  </header>
+  <div class="work">
+    <section class="hero">
+      <svg viewBox="0 0 240 86" class="flight" aria-hidden="true">
+        <path d="M9 65C60 97 86 42 65 42C40 42 53 90 112 57" fill="none" stroke="#9e92f8" stroke-width="1.6" stroke-dasharray="4 5" stroke-linecap="round"/>
+        <path d="M91 36 168 9 144 74 121 53 113 66 112 46Z" fill="#b0a5ff"/>
+        <path d="m91 36 77-27-56 37Z" fill="#8876ff"/><path d="m113 66 7-17 48-40-56 37Z" fill="#4936cc"/><path d="m120 49 48-40-24 65Z" fill="#6654f5"/>
+        <path d="M185 33q0 10 10 10-10 0-10 10 0-10-10-10 10 0 10-10M83 9q0 7 7 7-7 0-7 7 0-7-7-7 7 0 7-7" fill="#9785ff"/>
+      </svg>
+      <h1 id="heading">这次想讲什么？</h1>
+    </section>
+    <nav aria-label="制作场景">
+      <button id="ppt"><svg viewBox="0 0 24 24"><path d="M3 4h18M5 4v12h14V4M12 16v5m-4 0h8M8 12l3-3 2 2 3-3"/></svg>PPT</button>
+      <button id="ad_video"><svg viewBox="0 0 24 24"><path d="m3 7 17-4 1 4-17 4zM4 11h17v9H4zM8 6l3 3m3-4 3 3"/></svg>广告视频</button>
+    </nav>
+    <section class="sheet composer">
+      <textarea id="brief" rows="4" aria-label="需求" autocomplete="off"></textarea>
+      <div class="row">
+        <button class="quiet" id="settings"><svg viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>资料与设置 <span id="caret">⌄</span></button>
+        <span class="grow"></span>
+        <button class="primary" id="generate">生成指令<svg viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+      </div>
+      <div id="options" hidden>
+        <div class="grid">
+          <label>生成版本<select id="version"><option>B1</option><option>B2</option><option>M1</option><option>M2</option></select></label>
+          <label>基座<select id="base"><option value="qwen4">Qwen3 4B</option><option value="qwen17">Qwen3 1.7B</option></select></label>
+          <label>任务<select id="action"><option value="create">新建</option><option value="rewrite">改写旧稿</option><option value="revise">局部修改</option></select></label>
+          <label>制作语言<select id="language"><option value="">跟随预设</option><option value="zh">中文</option><option value="en">英文</option></select></label>
+          <label>目标工具<input id="profile" placeholder="通用"></label>
+          <label>画幅<input id="ratio" placeholder="16:9"></label>
+          <label><span id="amountLabel">总页数</span><input id="amount" type="number" min="1" placeholder="8"></label>
+          <label><span id="countLabel">汇报分钟数</span><input id="count" type="number" min="1"></label>
+        </div>
+        <label>风格<input id="style" placeholder="跟随预设"></label>
+        <label>已知事实或资料摘录<textarea id="materials" rows="2" placeholder="只填写需要交给制作工具的内容"></textarea></label>
+        <label>下游附件说明<input id="attachment" placeholder="如论文原文、商品参考图"></label>
+        <label>禁止项<input id="forbidden" placeholder="如出现人脸、添加水印，用顿号分隔"></label>
+        <div id="prior" hidden>
+          <label>粘贴旧稿<textarea id="old" rows="3" placeholder="局部修改请使用本工具导出的编号和时间轴"></textarea></label>
+          <button id="recent">使用最近一次结果</button>
+        </div>
+        <div class="row"><button id="remember">保存为个人预设</button><button id="reset">清除个人预设</button></div>
+        <small>预设仅保存本场景的语言、工具、画幅、数量和风格。下次可在需求中覆盖。</small>
+        <div class="row privacy"><label><input id="history" type="checkbox">保存本次历史</label><label><input id="training" type="checkbox" disabled>允许作为训练候选</label></div>
+        <small>默认只记匿名耗时与操作次数。开启历史后，将在本机保存本次原文、版本和反馈。</small>
+      </div>
+    </section>
+    <aside id="message" role="status" hidden></aside>
+    <section id="question" class="sheet" hidden><h3 id="q"></h3><div id="choices" class="row"></div><pre id="sample"></pre></section>
+    <section id="output" class="sheet" hidden>
+      <div class="row"><h2 id="state"></h2><span class="grow"></span><button id="retry">重试</button><button id="undo">撤销</button><button class="primary" id="copy">复制全部</button></div>
+      <details open><summary>使用前确认</summary><div id="notes"></div></details>
+      <pre id="global"></pre><div id="blocks"></div>
+      <div class="row exports"><button id="md">导出 Markdown</button><button id="txt">导出 TXT</button></div>
+      <details id="editor">
+        <summary>局部修改</summary>
+        <label>选择页面或镜头<select id="target"></select></label>
+        <div class="row"><button id="short">更简洁</button><button id="quick"></button></div>
+        <label>修改要求<input id="instruction" placeholder="如 第 4 页换成表格"></label>
+        <label>手动编辑正文<textarea rows="5" id="manual"></textarea></label>
+        <label>修改原因（可选）<input id="reason"></label>
+        <button id="preview">预览差异</button>
+        <div id="diff" hidden><div id="changes"></div><div class="row"><button id="apply" class="primary">应用修改</button><button id="cancel">放弃</button></div></div>
+      </details>
+      <details id="feedback" hidden><summary>复制记录与反馈</summary>
+        <label>确认对应的复制版本<select id="copies"></select></label>
+        <div id="sensitive"><label>最终实际粘贴稿（选填）<textarea id="pasted" rows="2"></textarea></label><label>反馈（选填）<input id="comment"></label></div>
+        <label>返工次数（选填）<input type="number" min="0" id="reworks"></label>
+        <button id="confirm" class="primary">确认可用</button>
+      </details>
+    </section>
+  </div>
+  <dialog id="library"><div class="row"><h2>本地历史</h2><span class="grow"></span><button id="close">关闭</button></div><div id="items"></div></dialog>
+</main>

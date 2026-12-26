@@ -1,0 +1,179 @@
+[
+  {
+    "split": "functional",
+    "scene": "ppt",
+    "brief": "下周组会讲一篇从 PPG 迁移到 rPPG 做血压估计的论文，8 分钟 6 页，导师主要关心有没有数据泄露。我会把论文发给做 PPT 的工具。",
+    "status": "ready",
+    "numbers": [
+      6,
+      8
+    ],
+    "keep": [
+      "归一化",
+      "滑窗",
+      "测试集"
+    ],
+    "avoid": [
+      "已读",
+      "准确率为"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ppt",
+    "brief": "第 4 页换成表格",
+    "previous": 0,
+    "status": "ready",
+    "numbers": [
+      6,
+      8
+    ],
+    "keep": [
+      "表格",
+      "滑窗"
+    ],
+    "avoid": [
+      "已读",
+      "准确率为"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ppt",
+    "brief": "帮我做个 PPT",
+    "status": "clarify",
+    "numbers": [
+      8
+    ],
+    "keep": [
+      "填写汇报主题"
+    ],
+    "avoid": [
+      "已完成实验"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ppt",
+    "brief": "12 页项目进展报告",
+    "status": "ready",
+    "numbers": [
+      12
+    ],
+    "keep": [
+      "阶段目标",
+      "拟议"
+    ],
+    "avoid": [
+      "已达标"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ppt",
+    "brief": "只做第 7 页，依据另附论文填写指标",
+    "status": "ready",
+    "numbers": [
+      7
+    ],
+    "keep": [
+      "未报告",
+      "第 7 页"
+    ],
+    "avoid": [
+      "98%",
+      "已读"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ad_video",
+    "brief": "给图里的哑光黑保温杯做 15 秒竖屏广告，卖点是单手开盖。通勤场景，干净自然，别出现人脸，不要写保温时长。",
+    "status": "ready",
+    "numbers": [
+      15,
+      3
+    ],
+    "keep": [
+      "哑光黑",
+      "单手打开",
+      "别出现人脸"
+    ],
+    "avoid": [
+      "小时",
+      "弹簧",
+      "按键",
+      "转轴"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ad_video",
+    "brief": "只改第二个镜头，减少镜头运动",
+    "previous": 5,
+    "status": "ready",
+    "numbers": [
+      15,
+      3
+    ],
+    "keep": [
+      "固定机位",
+      "单手打开"
+    ],
+    "avoid": [
+      "小时",
+      "弹簧"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ad_video",
+    "brief": "拍个广告",
+    "status": "clarify",
+    "numbers": [
+      15,
+      3
+    ],
+    "keep": [
+      "填写商品"
+    ],
+    "avoid": [
+      "正品认证"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ad_video",
+    "brief": "手表 15 秒，4 镜各 5 秒",
+    "status": "clarify",
+    "numbers": [
+      15,
+      4
+    ],
+    "keep": [
+      "3.75",
+      "20 秒"
+    ],
+    "avoid": [
+      "自动修改"
+    ]
+  },
+  {
+    "split": "functional",
+    "scene": "ad_video",
+    "brief": "耳机 7 秒，只给我一个镜头，展示认证",
+    "status": "ready",
+    "numbers": [
+      7,
+      1
+    ],
+    "keep": [
+      "耳机"
+    ],
+    "avoid": [
+      "通过认证",
+      "镜头 2",
+      "--"
+    ]
+  }
+]

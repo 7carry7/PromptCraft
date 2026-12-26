@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "promptcraft"
+version = "0.2.0"
+description = "本地 PPT 与广告视频制作指令工作台"
+requires-python = ">=3.11"
+dependencies = ["gradio==6.5.1", "pydantic~=2.11.0", "PyYAML~=6.0.0"]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<9"]
+inference = ["torch==2.10.0", "bitsandbytes==0.49.2", "transformers==4.57.6", "peft==0.18.1"]
+training = ["trl==0.26.2", "datasets>=4,<5", "accelerate>=1,<2", "tensorboard>=2,<3"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+promptcraft = ["configs/*.yaml", "ui/*.css", "ui/*.js", "ui/*.html"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
