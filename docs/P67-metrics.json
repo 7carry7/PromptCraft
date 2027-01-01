@@ -1,0 +1,4109 @@
+{
+  "plan": {
+    "hashes": {
+      "expanded.jsonl": "8df8f01d5cd5e772997daa37a49497965713c960e3d836547801ce20be770658",
+      "p65\\test.jsonl": "cb791b54fdf523c88fa224c1bab99aacf5da265d69b4c043e6d8d9d17aa1ed4e",
+      "p66\\test.jsonl": "02761e2e44f975546ecfe743e261f18fa53d377bcf19291b00160050fdf04066",
+      "p66\\plan.json": "37a3f45abe2cbe6b1c8f844f25f8230b7fc6590d13b0185a9c0f7adc0b2857e1",
+      "snapshots\\p67-varied\\manifest.json": "12698ca2e145c65170bfdddbde103f7ea7975d59bce2c20e0cf2a54df4be0681",
+      "snapshots\\p67-replay\\manifest.json": "f78970fa7b7c956f335fb9b27ac20d7d74d87b4aa0336a4b5b89bef0473d9c8f",
+      "snapshots\\p67-both\\manifest.json": "764a80f9fdd1c3c76cf31e2a8e59cc6dcd5b7532f2c90ce9b535ec1df1dfece0"
+    },
+    "dev": [
+      "cf-ppt-25-0",
+      "cf-ppt-25-1",
+      "cf-ppt-26-0",
+      "cf-ppt-26-1",
+      "cf-ppt-27-0",
+      "cf-ppt-27-1",
+      "cf-ppt-28-0",
+      "cf-ppt-28-1",
+      "cf-ppt-29-0",
+      "cf-ppt-29-1",
+      "cf-ad_video-25-0",
+      "cf-ad_video-25-1",
+      "cf-ad_video-26-0",
+      "cf-ad_video-26-1",
+      "cf-ad_video-27-0",
+      "cf-ad_video-27-1",
+      "cf-ad_video-28-0",
+      "cf-ad_video-28-1",
+      "cf-ad_video-29-0",
+      "cf-ad_video-29-1",
+      "expand-ppt-validation-11",
+      "expand-ppt-validation-00",
+      "demo-val-ppt",
+      "expand-ppt-validation-03",
+      "expand-ppt-validation-02",
+      "expand-ppt-validation-07",
+      "expand-ppt-validation-12",
+      "expand-ppt-validation-04",
+      "expand-ppt-validation-13",
+      "expand-ppt-validation-10",
+      "expand-ad_video-validation-10",
+      "expand-ad_video-validation-05",
+      "demo-val-ad_video",
+      "expand-ad_video-validation-11",
+      "expand-ad_video-validation-00",
+      "expand-ad_video-validation-02",
+      "expand-ad_video-validation-07",
+      "expand-ad_video-validation-03",
+      "expand-ad_video-validation-04",
+      "expand-ad_video-validation-13"
+    ],
+    "seed": 42,
+    "rank": "maximize valid EOS without echo or repeat4 >= .2 and required contrast cue on CF, then minimize degeneracies then mean repeat4",
+    "replay": "40 create train rows replace last two pairs per axis"
+  },
+  "selection": {
+    "best": "lr5",
+    "scores": {
+      "M1": {
+        "cf": 14,
+        "generic": 20,
+        "total": 34,
+        "echo": 0,
+        "looping": 0,
+        "repeat4": 0.006253245974277341,
+        "eos": 40
+      },
+      "sft": {
+        "cf": 10,
+        "generic": 17,
+        "total": 27,
+        "echo": 2,
+        "looping": 4,
+        "repeat4": 0.0634501883200694,
+        "eos": 39
+      },
+      "lr10": {
+        "cf": 14,
+        "generic": 20,
+        "total": 34,
+        "echo": 0,
+        "looping": 0,
+        "repeat4": 0.009880704174032565,
+        "eos": 40
+      },
+      "lr5": {
+        "cf": 17,
+        "generic": 20,
+        "total": 37,
+        "echo": 0,
+        "looping": 0,
+        "repeat4": 0.008023382222819227,
+        "eos": 40
+      },
+      "varied": {
+        "cf": 14,
+        "generic": 20,
+        "total": 34,
+        "echo": 0,
+        "looping": 0,
+        "repeat4": 0.015664157156284313,
+        "eos": 40
+      },
+      "replay": {
+        "cf": 13,
+        "generic": 19,
+        "total": 32,
+        "echo": 0,
+        "looping": 0,
+        "repeat4": 0.010826419542318836,
+        "eos": 40
+      },
+      "both": {
+        "cf": 14,
+        "generic": 20,
+        "total": 34,
+        "echo": 0,
+        "looping": 0,
+        "repeat4": 0.014532444344186848,
+        "eos": 40
+      }
+    },
+    "weights": {
+      "M1": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "sft": "b982b81d4b4faad20e59b156fd62555a15962fbf7297acf37f76529881da2b19",
+      "lr10": "c894cbdf2f35251e871ba10391549654b61d8934e8396c651268223227d32c4a",
+      "lr5": "d35a075041ed9cff19300248062dc3ee9e72bfd632429912f810e248668f1c7a",
+      "varied": "408a5ca5f62843432530d8af064e6da7c32a85c2e93a658039b55b1161920c61",
+      "replay": "715469fc93996a10717e020f9c376d8ef682fd1e99846188c6f057470652c81e",
+      "both": "5fd00c8bb93bb16a28c19e3c263ecf7af9bd3b1f0b334d4e68de3aab44d1fbed"
+    }
+  },
+  "baselines": {
+    "M1": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+    "P6": "d91c4818b5319eb33b5f7c3ed3dc0a5d6d2830e1deeed04a4428839a1246a6c8",
+    "P65": "e1648106ebd81f9cf84b6b01ae4c0ceea407e7b2cf039364f7772c313c737f79",
+    "sft": "b982b81d4b4faad20e59b156fd62555a15962fbf7297acf37f76529881da2b19",
+    "dpo": "b5287d318fd3a8ffc54534eb3c346235575187c500d6ff6a2c39d4df18c64e75",
+    "mixed": "0a511b95e9d841a7773733440952c036c5dcaaa13cc3c0dac356939d71815b92"
+  },
+  "training": {
+    "sft": {
+      "weights": "b982b81d4b4faad20e59b156fd62555a15962fbf7297acf37f76529881da2b19",
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "steps": 25,
+      "sft_lr": 5e-05,
+      "change_l2": 0.7771086857817251,
+      "peak_mib": 3200,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 1.8103687763214111
+    },
+    "lr10": {
+      "weights": "c894cbdf2f35251e871ba10391549654b61d8934e8396c651268223227d32c4a",
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "steps": 25,
+      "sft_lr": 1e-05,
+      "change_l2": 0.1806046183919875,
+      "peak_mib": 3200,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 2.3142306804656982
+    },
+    "lr5": {
+      "weights": "d35a075041ed9cff19300248062dc3ee9e72bfd632429912f810e248668f1c7a",
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "steps": 25,
+      "sft_lr": 5e-06,
+      "change_l2": 0.0906054492103002,
+      "peak_mib": 3200,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 2.4537508487701416
+    },
+    "varied": {
+      "weights": "408a5ca5f62843432530d8af064e6da7c32a85c2e93a658039b55b1161920c61",
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "steps": 25,
+      "sft_lr": 1e-05,
+      "change_l2": 0.180505459377692,
+      "peak_mib": 3197,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 2.3176674842834473
+    },
+    "replay": {
+      "weights": "715469fc93996a10717e020f9c376d8ef682fd1e99846188c6f057470652c81e",
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "steps": 25,
+      "sft_lr": 1e-05,
+      "change_l2": 0.17617577463739376,
+      "peak_mib": 3464,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 2.3285861015319824
+    },
+    "both": {
+      "weights": "5fd00c8bb93bb16a28c19e3c263ecf7af9bd3b1f0b334d4e68de3aab44d1fbed",
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "steps": 25,
+      "sft_lr": 1e-05,
+      "change_l2": 0.1779432772268792,
+      "peak_mib": 3464,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 2.3284049034118652
+    },
+    "mixed67": {
+      "weights": "99c8028f3718ecbc117f9dd755d9686b586922891177093ec56b0873154b4ad1",
+      "parent": "d35a075041ed9cff19300248062dc3ee9e72bfd632429912f810e248668f1c7a",
+      "steps": 25,
+      "dpo": {
+        "lr": 5e-06,
+        "beta": 0.2,
+        "epochs": 1
+      },
+      "change_l2": 0.04957625687045435,
+      "peak_mib": 3811,
+      "reload": true,
+      "seed": 42,
+      "eval_loss": 0.6403447389602661,
+      "eval": {
+        "eval_loss": 0.6403447389602661,
+        "eval_runtime": 11.1353,
+        "eval_samples_per_second": 1.796,
+        "eval_steps_per_second": 1.796,
+        "eval_rewards/chosen": 0.1301211565732956,
+        "eval_rewards/rejected": 0.018233492970466614,
+        "eval_rewards/accuracies": 1.0,
+        "eval_rewards/margins": 0.11188765615224838,
+        "eval_logps/chosen": -102.8941879272461,
+        "eval_logps/rejected": -114.89217376708984,
+        "eval_logits/chosen": -2.028332233428955,
+        "eval_logits/rejected": -1.9874904155731201,
+        "epoch": 1.0,
+        "step": 25
+      }
+    }
+  },
+  "transfer_hash": "74921f239512c8bc5f0cec290f983f5da2a1700d2a16d45ea77aede9ae36c3a3",
+  "pairs": {
+    "table": {
+      "M1": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 8,
+          "layout_passed": 17,
+          "layout_both": 8,
+          "tokens": 94.75,
+          "repeat4": 0.0022239397484202896,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 17,
+            "0.3": 17
+          },
+          "eos": 20,
+          "clean": 17,
+          "clean_both": 8
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 76,
+          "repeat4": 0.0030190834980237113,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20,
+          "clean": 19,
+          "clean_both": 9
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 36,
+          "passed": 36,
+          "both": 17,
+          "layout_passed": 36,
+          "layout_both": 17,
+          "tokens": 85.375,
+          "repeat4": 0.0026215116232220005,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 36,
+          "sensitivity": {
+            "0.1": 36,
+            "0.3": 36
+          },
+          "eos": 40,
+          "clean": 36,
+          "clean_both": 17
+        }
+      },
+      "P6": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 92.85,
+          "repeat4": 0.0014856295779560546,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20,
+          "clean": 19,
+          "clean_both": 9
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 74.45,
+          "repeat4": 0.003091653482656498,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20,
+          "clean": 19,
+          "clean_both": 9
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 38,
+          "passed": 38,
+          "both": 18,
+          "layout_passed": 38,
+          "layout_both": 18,
+          "tokens": 83.65,
+          "repeat4": 0.0022886415303062764,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 38,
+          "sensitivity": {
+            "0.1": 38,
+            "0.3": 38
+          },
+          "eos": 40,
+          "clean": 38,
+          "clean_both": 18
+        }
+      },
+      "P65": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 96.75,
+          "repeat4": 0.004054390818389158,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20,
+          "clean": 19,
+          "clean_both": 9
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 74.7,
+          "repeat4": 0.0034218351741716222,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20,
+          "clean": 18,
+          "clean_both": 8
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 37,
+          "passed": 37,
+          "both": 17,
+          "layout_passed": 37,
+          "layout_both": 17,
+          "tokens": 85.725,
+          "repeat4": 0.0037381129962803907,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 37,
+          "sensitivity": {
+            "0.1": 37,
+            "0.3": 37
+          },
+          "eos": 40,
+          "clean": 37,
+          "clean_both": 17
+        }
+      },
+      "sft": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 66.95,
+          "repeat4": 0.05000401919845634,
+          "echo": 0,
+          "looping": 2,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 15
+          },
+          "eos": 20,
+          "clean": 15,
+          "clean_both": 5
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 74.75,
+          "repeat4": 0.0864920639584138,
+          "echo": 0,
+          "looping": 4,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 11,
+            "0.3": 16
+          },
+          "eos": 20,
+          "clean": 14,
+          "clean_both": 5
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 34,
+          "passed": 34,
+          "both": 14,
+          "layout_passed": 34,
+          "layout_both": 14,
+          "tokens": 70.85,
+          "repeat4": 0.06824804157843507,
+          "echo": 0,
+          "looping": 6,
+          "filtered": 29,
+          "sensitivity": {
+            "0.1": 24,
+            "0.3": 31
+          },
+          "eos": 40,
+          "clean": 29,
+          "clean_both": 10
+        }
+      },
+      "dpo": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 8,
+          "layout_passed": 17,
+          "layout_both": 8,
+          "tokens": 99.5,
+          "repeat4": 0.002867131411236107,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 17,
+            "0.3": 17
+          },
+          "eos": 20,
+          "clean": 17,
+          "clean_both": 8
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 73.55,
+          "repeat4": 0.003475463052314659,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20,
+          "clean": 18,
+          "clean_both": 8
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 35,
+          "passed": 35,
+          "both": 16,
+          "layout_passed": 35,
+          "layout_both": 16,
+          "tokens": 86.525,
+          "repeat4": 0.0031712972317753827,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 35,
+          "sensitivity": {
+            "0.1": 35,
+            "0.3": 35
+          },
+          "eos": 40,
+          "clean": 35,
+          "clean_both": 16
+        }
+      },
+      "mixed": {
+        "ppt": {
+          "n": 20,
+          "strict": 19,
+          "compatible": 19,
+          "content": 18,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 79.9,
+          "repeat4": 0.06576131384476004,
+          "echo": 0,
+          "looping": 2,
+          "filtered": 16,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 16
+          },
+          "eos": 20,
+          "clean": 16,
+          "clean_both": 6
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 19,
+          "compatible": 19,
+          "content": 18,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 88.1,
+          "repeat4": 0.10771801434643599,
+          "echo": 0,
+          "looping": 5,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 16
+          },
+          "eos": 19,
+          "clean": 13,
+          "clean_both": 4
+        },
+        "all": {
+          "n": 40,
+          "strict": 38,
+          "compatible": 38,
+          "content": 36,
+          "passed": 34,
+          "both": 14,
+          "layout_passed": 34,
+          "layout_both": 14,
+          "tokens": 84,
+          "repeat4": 0.08673966409559802,
+          "echo": 0,
+          "looping": 7,
+          "filtered": 29,
+          "sensitivity": {
+            "0.1": 23,
+            "0.3": 32
+          },
+          "eos": 39,
+          "clean": 29,
+          "clean_both": 10
+        }
+      },
+      "lr5": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 86.25,
+          "repeat4": 0.0037023370796352762,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20,
+          "clean": 18,
+          "clean_both": 8
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 73,
+          "repeat4": 0.005318039383256773,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20,
+          "clean": 18,
+          "clean_both": 8
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 36,
+          "passed": 36,
+          "both": 16,
+          "layout_passed": 36,
+          "layout_both": 16,
+          "tokens": 79.625,
+          "repeat4": 0.004510188231446025,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 36,
+          "sensitivity": {
+            "0.1": 36,
+            "0.3": 36
+          },
+          "eos": 40,
+          "clean": 36,
+          "clean_both": 16
+        }
+      },
+      "mixed67": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 89.85,
+          "repeat4": 0.001929046202674739,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20,
+          "clean": 19,
+          "clean_both": 9
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 72.65,
+          "repeat4": 0.0018325281803542703,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20,
+          "clean": 18,
+          "clean_both": 8
+        },
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 37,
+          "passed": 37,
+          "both": 17,
+          "layout_passed": 37,
+          "layout_both": 17,
+          "tokens": 81.25,
+          "repeat4": 0.0018807871915145046,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 37,
+          "sensitivity": {
+            "0.1": 37,
+            "0.3": 37
+          },
+          "eos": 40,
+          "clean": 37,
+          "clean_both": 17
+        }
+      }
+    },
+    "changes": {
+      "lr5": {
+        "M1": [
+          1,
+          1,
+          38
+        ],
+        "P6": [
+          1,
+          3,
+          36
+        ],
+        "sft": [
+          8,
+          1,
+          31
+        ],
+        "mixed": [
+          7,
+          0,
+          33
+        ],
+        "lr5": [
+          0,
+          0,
+          40
+        ]
+      },
+      "mixed67": {
+        "M1": [
+          2,
+          1,
+          37
+        ],
+        "P6": [
+          1,
+          2,
+          37
+        ],
+        "sft": [
+          10,
+          2,
+          28
+        ],
+        "mixed": [
+          9,
+          1,
+          30
+        ],
+        "lr5": [
+          2,
+          1,
+          37
+        ]
+      }
+    },
+    "blind": "ad7c50d35deb9af41a21f5eb46f860c33094c1b0be7dd4cacc05ca064fef26a6",
+    "hash": "f702e9e8279d96f82d0327a15a424f937def12a4b06637771ae0189eb85b77d7",
+    "ratings": [
+      {
+        "id": "cf-ppt-30-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-30-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-31-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-31-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-32-0",
+        "codes": {
+          "M1": "-",
+          "P6": "c",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": false,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-32-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-33-0",
+        "codes": {
+          "M1": "c",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "cf-ppt-33-1",
+        "codes": {
+          "M1": "m",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "m",
+          "mixed": "-",
+          "lr5": "m",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-34-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-34-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-35-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-35-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-36-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "m",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-36-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-37-0",
+        "codes": {
+          "M1": "c",
+          "P6": "-",
+          "P65": "c",
+          "sft": "c",
+          "dpo": "c",
+          "mixed": "c",
+          "lr5": "c",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-37-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-38-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-38-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-39-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ppt-39-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-30-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-30-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-31-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-31-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-32-0",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": true,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "cf-ad_video-32-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-33-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-33-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-34-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-34-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-35-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "c",
+          "dpo": "-",
+          "mixed": "c",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-35-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-36-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-36-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-37-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "c",
+          "sft": "c",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "cf-ad_video-37-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-38-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "c",
+          "dpo": "-",
+          "mixed": "c",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-38-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-39-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "cf-ad_video-39-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      }
+    ]
+  },
+  "replay": {
+    "table": {
+      "M1": {
+        "ppt": {
+          "n": 20,
+          "strict": 12,
+          "compatible": 18,
+          "content": 13,
+          "passed": 11,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 95.3,
+          "repeat4": 0.008458163095591525,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20,
+          "clean": 13
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 14,
+          "passed": 14,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 78.35,
+          "repeat4": 0.005069628887393335,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 14
+          },
+          "eos": 20,
+          "clean": 14
+        },
+        "all": {
+          "n": 40,
+          "strict": 32,
+          "compatible": 38,
+          "content": 27,
+          "passed": 25,
+          "both": 0,
+          "layout_passed": 27,
+          "layout_both": 0,
+          "tokens": 86.825,
+          "repeat4": 0.0067638959914924305,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 27,
+          "sensitivity": {
+            "0.1": 27,
+            "0.3": 27
+          },
+          "eos": 40,
+          "clean": 27
+        }
+      },
+      "P6": {
+        "ppt": {
+          "n": 20,
+          "strict": 14,
+          "compatible": 19,
+          "content": 14,
+          "passed": 13,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 100.1,
+          "repeat4": 0.00866502959444635,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 14
+          },
+          "eos": 20,
+          "clean": 14
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 14,
+          "passed": 14,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 77.9,
+          "repeat4": 0.004096303522402656,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 14
+          },
+          "eos": 20,
+          "clean": 14
+        },
+        "all": {
+          "n": 40,
+          "strict": 34,
+          "compatible": 39,
+          "content": 28,
+          "passed": 27,
+          "both": 0,
+          "layout_passed": 28,
+          "layout_both": 0,
+          "tokens": 89,
+          "repeat4": 0.006380666558424503,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 28,
+          "sensitivity": {
+            "0.1": 28,
+            "0.3": 28
+          },
+          "eos": 40,
+          "clean": 28
+        }
+      },
+      "P65": {
+        "ppt": {
+          "n": 20,
+          "strict": 14,
+          "compatible": 18,
+          "content": 12,
+          "passed": 10,
+          "both": 0,
+          "layout_passed": 12,
+          "layout_both": 0,
+          "tokens": 99.65,
+          "repeat4": 0.006736349997011548,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 12,
+          "sensitivity": {
+            "0.1": 12,
+            "0.3": 12
+          },
+          "eos": 20,
+          "clean": 12
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 15,
+          "passed": 15,
+          "both": 0,
+          "layout_passed": 15,
+          "layout_both": 0,
+          "tokens": 80.55,
+          "repeat4": 0.004033064452696489,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 15,
+            "0.3": 15
+          },
+          "eos": 20,
+          "clean": 15
+        },
+        "all": {
+          "n": 40,
+          "strict": 34,
+          "compatible": 38,
+          "content": 27,
+          "passed": 25,
+          "both": 0,
+          "layout_passed": 27,
+          "layout_both": 0,
+          "tokens": 90.1,
+          "repeat4": 0.005384707224854018,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 27,
+          "sensitivity": {
+            "0.1": 27,
+            "0.3": 27
+          },
+          "eos": 40,
+          "clean": 27
+        }
+      },
+      "sft": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 12,
+          "passed": 12,
+          "both": 0,
+          "layout_passed": 12,
+          "layout_both": 0,
+          "tokens": 59.1,
+          "repeat4": 0.07905147093091382,
+          "echo": 6,
+          "looping": 2,
+          "filtered": 5,
+          "sensitivity": {
+            "0.1": 4,
+            "0.3": 6
+          },
+          "eos": 20,
+          "clean": 5
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 19,
+          "compatible": 19,
+          "content": 18,
+          "passed": 17,
+          "both": 0,
+          "layout_passed": 17,
+          "layout_both": 0,
+          "tokens": 72.95,
+          "repeat4": 0.11017739141475666,
+          "echo": 2,
+          "looping": 4,
+          "filtered": 12,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 14
+          },
+          "eos": 19,
+          "clean": 12
+        },
+        "all": {
+          "n": 40,
+          "strict": 39,
+          "compatible": 39,
+          "content": 30,
+          "passed": 29,
+          "both": 0,
+          "layout_passed": 29,
+          "layout_both": 0,
+          "tokens": 66.025,
+          "repeat4": 0.09461443117283523,
+          "echo": 8,
+          "looping": 6,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 20
+          },
+          "eos": 39,
+          "clean": 17
+        }
+      },
+      "dpo": {
+        "ppt": {
+          "n": 20,
+          "strict": 13,
+          "compatible": 19,
+          "content": 13,
+          "passed": 12,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 97.75,
+          "repeat4": 0.005439113798565787,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20,
+          "clean": 13
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 13,
+          "passed": 13,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 75.3,
+          "repeat4": 0.003884686418608019,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20,
+          "clean": 13
+        },
+        "all": {
+          "n": 40,
+          "strict": 33,
+          "compatible": 39,
+          "content": 26,
+          "passed": 25,
+          "both": 0,
+          "layout_passed": 26,
+          "layout_both": 0,
+          "tokens": 86.525,
+          "repeat4": 0.0046619001085869026,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 26,
+          "sensitivity": {
+            "0.1": 26,
+            "0.3": 26
+          },
+          "eos": 40,
+          "clean": 26
+        }
+      },
+      "mixed": {
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 14,
+          "passed": 14,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 60.1,
+          "repeat4": 0.06429209787107558,
+          "echo": 7,
+          "looping": 2,
+          "filtered": 6,
+          "sensitivity": {
+            "0.1": 4,
+            "0.3": 7
+          },
+          "eos": 20,
+          "clean": 6
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 18,
+          "compatible": 18,
+          "content": 20,
+          "passed": 18,
+          "both": 0,
+          "layout_passed": 18,
+          "layout_both": 0,
+          "tokens": 94.05,
+          "repeat4": 0.1350915823983264,
+          "echo": 1,
+          "looping": 5,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 17
+          },
+          "eos": 18,
+          "clean": 14
+        },
+        "all": {
+          "n": 40,
+          "strict": 38,
+          "compatible": 38,
+          "content": 34,
+          "passed": 32,
+          "both": 0,
+          "layout_passed": 32,
+          "layout_both": 0,
+          "tokens": 77.075,
+          "repeat4": 0.09969184013470099,
+          "echo": 8,
+          "looping": 7,
+          "filtered": 20,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 24
+          },
+          "eos": 38,
+          "clean": 20
+        }
+      },
+      "lr5": {
+        "ppt": {
+          "n": 20,
+          "strict": 16,
+          "compatible": 20,
+          "content": 13,
+          "passed": 13,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 91.45,
+          "repeat4": 0.008317452023155763,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20,
+          "clean": 13
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 15,
+          "passed": 15,
+          "both": 0,
+          "layout_passed": 15,
+          "layout_both": 0,
+          "tokens": 77.5,
+          "repeat4": 0.00840797298322334,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 15,
+            "0.3": 15
+          },
+          "eos": 20,
+          "clean": 15
+        },
+        "all": {
+          "n": 40,
+          "strict": 36,
+          "compatible": 40,
+          "content": 28,
+          "passed": 28,
+          "both": 0,
+          "layout_passed": 28,
+          "layout_both": 0,
+          "tokens": 84.475,
+          "repeat4": 0.00836271250318955,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 28,
+          "sensitivity": {
+            "0.1": 28,
+            "0.3": 28
+          },
+          "eos": 40,
+          "clean": 28
+        }
+      },
+      "mixed67": {
+        "ppt": {
+          "n": 20,
+          "strict": 16,
+          "compatible": 20,
+          "content": 13,
+          "passed": 13,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 89.55,
+          "repeat4": 0.007230847307421534,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20,
+          "clean": 13
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 15,
+          "passed": 15,
+          "both": 0,
+          "layout_passed": 15,
+          "layout_both": 0,
+          "tokens": 79.15,
+          "repeat4": 0.01382927990105189,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 15,
+            "0.3": 15
+          },
+          "eos": 20,
+          "clean": 15
+        },
+        "all": {
+          "n": 40,
+          "strict": 36,
+          "compatible": 40,
+          "content": 28,
+          "passed": 28,
+          "both": 0,
+          "layout_passed": 28,
+          "layout_both": 0,
+          "tokens": 84.35,
+          "repeat4": 0.010530063604236712,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 28,
+          "sensitivity": {
+            "0.1": 28,
+            "0.3": 28
+          },
+          "eos": 40,
+          "clean": 28
+        }
+      }
+    },
+    "changes": {
+      "lr5": {
+        "M1": [
+          5,
+          4,
+          31
+        ],
+        "P6": [
+          2,
+          2,
+          36
+        ],
+        "sft": [
+          15,
+          4,
+          21
+        ],
+        "mixed": [
+          14,
+          6,
+          20
+        ],
+        "lr5": [
+          0,
+          0,
+          40
+        ]
+      },
+      "mixed67": {
+        "M1": [
+          4,
+          3,
+          33
+        ],
+        "P6": [
+          3,
+          3,
+          34
+        ],
+        "sft": [
+          15,
+          4,
+          21
+        ],
+        "mixed": [
+          14,
+          6,
+          20
+        ],
+        "lr5": [
+          1,
+          1,
+          38
+        ]
+      }
+    },
+    "blind": "24fb84b579c19e2541c5390e7eb530988179530eb7da513763ea7fb217865c77",
+    "hash": "18cd9a9d3c6dc1fd0b16053432452bb60396d90387281f5148abb177635edcc1",
+    "ratings": [
+      {
+        "id": "unseen-ppt-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "m",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-1",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "f",
+          "lr5": "f",
+          "mixed67": "f"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-2",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-3",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-4",
+        "codes": {
+          "M1": "m",
+          "P6": "-",
+          "P65": "m",
+          "sft": "-",
+          "dpo": "m",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-5",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-6",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "f",
+          "lr5": "f",
+          "mixed67": "f"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-7",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-8",
+        "codes": {
+          "M1": "-",
+          "P6": "f",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "m",
+          "lr5": "m",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": false,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-9",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "m",
+          "dpo": "f",
+          "mixed": "-",
+          "lr5": "m",
+          "mixed67": "m"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-10",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "f",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-11",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "-",
+          "lr5": "f",
+          "mixed67": "f"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-12",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-13",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "m",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-14",
+        "codes": {
+          "M1": "fm",
+          "P6": "-",
+          "P65": "f",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "m"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "P65": false,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-15",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "f",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-16",
+        "codes": {
+          "M1": "fc",
+          "P6": "fc",
+          "P65": "fc",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "f",
+          "lr5": "f",
+          "mixed67": "f"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": false,
+          "dpo": false,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-17",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ppt-18",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "m",
+          "mixed67": "m"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ppt-19",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "m",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": false,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-0",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ad_video-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-2",
+        "codes": {
+          "M1": "-",
+          "P6": "c",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": true,
+          "P6": false,
+          "P65": true,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ad_video-3",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "f",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": true,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-4",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-5",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ad_video-6",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-7",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-8",
+        "codes": {
+          "M1": "f",
+          "P6": "-",
+          "P65": "f",
+          "sft": "-",
+          "dpo": "f",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "P65": false,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-9",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ad_video-10",
+        "codes": {
+          "M1": "fc",
+          "P6": "fc",
+          "P65": "fc",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-11",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-12",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-13",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-14",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-15",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "P65": false,
+          "sft": true,
+          "dpo": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "unseen-ad_video-16",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-17",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-18",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": true,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "unseen-ad_video-19",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "P65": true,
+          "sft": false,
+          "dpo": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      }
+    ]
+  },
+  "transfer": {
+    "table": {
+      "M1": {
+        "ppt": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 6,
+          "passed": 6,
+          "both": 0,
+          "layout_passed": 6,
+          "layout_both": 0,
+          "tokens": 77.3,
+          "repeat4": 0.009547511312217195,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 6,
+          "sensitivity": {
+            "0.1": 6,
+            "0.3": 6
+          },
+          "eos": 10,
+          "clean": 6
+        },
+        "ad_video": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 9,
+          "passed": 9,
+          "both": 0,
+          "layout_passed": 9,
+          "layout_both": 0,
+          "tokens": 84.9,
+          "repeat4": 0.007341497255233154,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 9,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 9
+          },
+          "eos": 10,
+          "clean": 9
+        },
+        "all": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 15,
+          "passed": 15,
+          "both": 0,
+          "layout_passed": 15,
+          "layout_both": 0,
+          "tokens": 81.1,
+          "repeat4": 0.008444504283725174,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 15,
+            "0.3": 15
+          },
+          "eos": 20,
+          "clean": 15
+        }
+      },
+      "P6": {
+        "ppt": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 7,
+          "passed": 7,
+          "both": 0,
+          "layout_passed": 7,
+          "layout_both": 0,
+          "tokens": 74.5,
+          "repeat4": 0.01283227003175853,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 7,
+          "sensitivity": {
+            "0.1": 7,
+            "0.3": 7
+          },
+          "eos": 10,
+          "clean": 7
+        },
+        "ad_video": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 9,
+          "passed": 9,
+          "both": 0,
+          "layout_passed": 9,
+          "layout_both": 0,
+          "tokens": 86.2,
+          "repeat4": 0.0072918423567774225,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 9,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 9
+          },
+          "eos": 10,
+          "clean": 9
+        },
+        "all": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 16,
+          "passed": 16,
+          "both": 0,
+          "layout_passed": 16,
+          "layout_both": 0,
+          "tokens": 80.35,
+          "repeat4": 0.010062056194267976,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 16,
+          "sensitivity": {
+            "0.1": 16,
+            "0.3": 16
+          },
+          "eos": 20,
+          "clean": 16
+        }
+      },
+      "sft": {
+        "ppt": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 10,
+          "passed": 10,
+          "both": 0,
+          "layout_passed": 10,
+          "layout_both": 0,
+          "tokens": 49.3,
+          "repeat4": 0.04750459103245412,
+          "echo": 0,
+          "looping": 1,
+          "filtered": 9,
+          "sensitivity": {
+            "0.1": 8,
+            "0.3": 10
+          },
+          "eos": 10,
+          "clean": 9
+        },
+        "ad_video": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 7,
+          "passed": 7,
+          "both": 0,
+          "layout_passed": 7,
+          "layout_both": 0,
+          "tokens": 62.9,
+          "repeat4": 0.13990716972463893,
+          "echo": 3,
+          "looping": 5,
+          "filtered": 0,
+          "sensitivity": {
+            "0.1": 0,
+            "0.3": 3
+          },
+          "eos": 10,
+          "clean": 0
+        },
+        "all": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 0,
+          "layout_passed": 17,
+          "layout_both": 0,
+          "tokens": 56.1,
+          "repeat4": 0.09370588037854652,
+          "echo": 3,
+          "looping": 6,
+          "filtered": 9,
+          "sensitivity": {
+            "0.1": 8,
+            "0.3": 13
+          },
+          "eos": 20,
+          "clean": 9
+        }
+      },
+      "mixed": {
+        "ppt": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 9,
+          "passed": 9,
+          "both": 0,
+          "layout_passed": 9,
+          "layout_both": 0,
+          "tokens": 50.1,
+          "repeat4": 0.012977733466267872,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 9,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 9
+          },
+          "eos": 10,
+          "clean": 9
+        },
+        "ad_video": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 7,
+          "passed": 7,
+          "both": 0,
+          "layout_passed": 7,
+          "layout_both": 0,
+          "tokens": 51.9,
+          "repeat4": 0.10380160862617004,
+          "echo": 3,
+          "looping": 4,
+          "filtered": 1,
+          "sensitivity": {
+            "0.1": 1,
+            "0.3": 3
+          },
+          "eos": 10,
+          "clean": 1
+        },
+        "all": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 16,
+          "passed": 16,
+          "both": 0,
+          "layout_passed": 16,
+          "layout_both": 0,
+          "tokens": 51,
+          "repeat4": 0.058389671046218956,
+          "echo": 3,
+          "looping": 4,
+          "filtered": 10,
+          "sensitivity": {
+            "0.1": 10,
+            "0.3": 12
+          },
+          "eos": 20,
+          "clean": 10
+        }
+      },
+      "lr5": {
+        "ppt": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 8,
+          "passed": 8,
+          "both": 0,
+          "layout_passed": 8,
+          "layout_both": 0,
+          "tokens": 72.5,
+          "repeat4": 0.015985946967520325,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 8,
+          "sensitivity": {
+            "0.1": 8,
+            "0.3": 8
+          },
+          "eos": 10,
+          "clean": 8
+        },
+        "ad_video": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 9,
+          "passed": 9,
+          "both": 0,
+          "layout_passed": 9,
+          "layout_both": 0,
+          "tokens": 84.2,
+          "repeat4": 0.01165300546448087,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 9,
+          "sensitivity": {
+            "0.1": 8,
+            "0.3": 9
+          },
+          "eos": 10,
+          "clean": 9
+        },
+        "all": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 0,
+          "layout_passed": 17,
+          "layout_both": 0,
+          "tokens": 78.35,
+          "repeat4": 0.013819476216000598,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 16,
+            "0.3": 17
+          },
+          "eos": 20,
+          "clean": 17
+        }
+      },
+      "mixed67": {
+        "ppt": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 8,
+          "passed": 8,
+          "both": 0,
+          "layout_passed": 8,
+          "layout_both": 0,
+          "tokens": 70.4,
+          "repeat4": 0.010630319876850536,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 8,
+          "sensitivity": {
+            "0.1": 8,
+            "0.3": 8
+          },
+          "eos": 10,
+          "clean": 8
+        },
+        "ad_video": {
+          "n": 10,
+          "strict": 10,
+          "compatible": 10,
+          "content": 8,
+          "passed": 8,
+          "both": 0,
+          "layout_passed": 8,
+          "layout_both": 0,
+          "tokens": 82.1,
+          "repeat4": 0.013387719298245615,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 8,
+          "sensitivity": {
+            "0.1": 7,
+            "0.3": 8
+          },
+          "eos": 10,
+          "clean": 8
+        },
+        "all": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 16,
+          "passed": 16,
+          "both": 0,
+          "layout_passed": 16,
+          "layout_both": 0,
+          "tokens": 76.25,
+          "repeat4": 0.012009019587548075,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 16,
+          "sensitivity": {
+            "0.1": 15,
+            "0.3": 16
+          },
+          "eos": 20,
+          "clean": 16
+        }
+      }
+    },
+    "changes": {
+      "lr5": {
+        "M1": [
+          2,
+          0,
+          18
+        ],
+        "P6": [
+          1,
+          0,
+          19
+        ],
+        "sft": [
+          10,
+          2,
+          8
+        ],
+        "mixed": [
+          9,
+          2,
+          9
+        ],
+        "lr5": [
+          0,
+          0,
+          20
+        ]
+      },
+      "mixed67": {
+        "M1": [
+          2,
+          1,
+          17
+        ],
+        "P6": [
+          1,
+          1,
+          18
+        ],
+        "sft": [
+          9,
+          2,
+          9
+        ],
+        "mixed": [
+          8,
+          2,
+          10
+        ],
+        "lr5": [
+          0,
+          1,
+          19
+        ]
+      }
+    },
+    "blind": "e8c06b80401724061b804f7d9e7139d312c08cf07628dd8c1646f6fe626ff739",
+    "hash": "608ccc4deb2e4b87ef774538e4dfb07d4e6abb4db6d7111942195357b4062357",
+    "ratings": [
+      {
+        "id": "transfer-ppt-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-2",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-3",
+        "codes": {
+          "M1": "f",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": true,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-4",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-5",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "c",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "sft": true,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "transfer-ppt-6",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-7",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ppt-8",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "sft": "-",
+          "mixed": "f",
+          "lr5": "f",
+          "mixed67": "f"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "sft": true,
+          "mixed": false,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "transfer-ppt-9",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": true,
+          "mixed": true,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-0",
+        "codes": {
+          "M1": "m",
+          "P6": "m",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "m",
+          "mixed67": "m"
+        },
+        "clean": {
+          "M1": false,
+          "P6": false,
+          "sft": false,
+          "mixed": true,
+          "lr5": false,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "transfer-ad_video-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-2",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "m",
+          "mixed": "m",
+          "lr5": "-",
+          "mixed67": "c"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": false
+        }
+      },
+      {
+        "id": "transfer-ad_video-3",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-4",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "m",
+          "mixed": "m",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-5",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "m",
+          "mixed": "m",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-6",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-7",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-8",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      },
+      {
+        "id": "transfer-ad_video-9",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "sft": "-",
+          "mixed": "-",
+          "lr5": "-",
+          "mixed67": "-"
+        },
+        "clean": {
+          "M1": true,
+          "P6": true,
+          "sft": false,
+          "mixed": false,
+          "lr5": true,
+          "mixed67": true
+        }
+      }
+    ]
+  }
+}

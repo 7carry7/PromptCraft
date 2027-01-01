@@ -4,7 +4,8 @@ import subprocess
 import sys
 from pathlib import Path
 
-from ..data.pipeline import write, digest
+from ..data.pipeline import write, digest, read
+from ..data.body import PROTOCOL
 from ..generators.runtime import identity, load_base, tokenizer
 from .bench import dump
 from .dataset import snapshot, prepare, check_labels
@@ -67,6 +68,19 @@ def train(a):
     print(out)
 
 
+def dpo_settings(a):
+    defaults = {"lr": 5e-6, "beta": 0.1, "epochs": 1}
+    for key in defaults:
+        value = getattr(a, "dpo_" + key, None)
+        if value is not None:
+            if a.stage != "dpo" or not math.isfinite(value) or value <= 0:
+                raise ValueError("DPO 专用参数须为正有限值")
+            if key == "epochs" and type(value) is not int:
+                raise ValueError("轮数须为正整数")
+            defaults[key] = value
+    return defaults
+
+
 def execute(a, out, log):
     import torch
     from datasets import Dataset
@@ -75,6 +89,24 @@ def execute(a, out, log):
     from transformers import set_seed
 
     dpo = a.stage == "dpo"
+    init_sft = getattr(a, "init_sft", None)
+    if init_sft and (dpo or a.overfit):
+        raise ValueError("仅正式 SFT 支持从已有 M1 继续训练")
+    options = dpo_settings(a)
+    if dpo:
+        log["dpo"] = options
+    lr = getattr(a, "sft_lr", None)
+    if lr is not None:
+        if dpo or not math.isfinite(lr) or lr <= 0:
+            raise ValueError("--sft-lr 仅适用于 SFT 且须为正有限值")
+        log["sft_lr"] = lr
+    body_only = getattr(a, "body_only", False)
+    if getattr(a, "counterfactual", False) and not (dpo and body_only):
+        raise ValueError("反事实模式仅支持正文 DPO")
+    if body_only:
+        if a.overfit:
+            raise ValueError("完整格式过拟合探针使用原协议")
+        log["protocol"] = PROTOCOL
     if dpo != bool(a.sft) or dpo and a.overfit:
         raise ValueError("仅 DPO 需要 --sft，过拟合仅用于 SFT")
     set_seed(42)
@@ -87,7 +119,7 @@ def execute(a, out, log):
             [sys.executable, "-m", "pip", "list", "--format=freeze"], text=True
         ).splitlines(),
     )
-    data, meta, log["train"] = prepare(a.snapshot, info, tok, a.stage, "train")
+    data, meta, log["train"] = prepare(a.snapshot, info, tok, a.stage, "train", body_only)
     if not a.overfit and any("overfit-only" in m["tags"] for m in meta):
         raise ValueError("短格式工程探针不能进入正式训练")
     if a.overfit:
@@ -98,18 +130,54 @@ def execute(a, out, log):
         valid, cases = data, [meta[i] for i in indices]
         log["train"] = {"ids": [m["id"] for m in cases]}
     else:
-        valid, cases, log["validation"] = prepare(a.snapshot, info, tok, a.stage, "validation")
+        valid, cases, log["validation"] = prepare(
+            a.snapshot, info, tok, a.stage, "validation", body_only
+        )
         if {m["group_id"] for m in meta} & {m["group_id"] for m in cases}:
             raise ValueError("训练与验证同组")
     if dpo:
         from .preference_trainer import PairTrainer, source, probe
 
-        parent = source(a.sft, a.base, meta + cases)
+        if getattr(a, "counterfactual", False):
+            from .dataset import check_counterfactual
+
+            check_counterfactual(a.snapshot, meta + cases)
+            log["counterfactual"] = True
+        parent = source(
+            a.sft, a.base, meta + cases, counterfactual=log.get("counterfactual", False)
+        )
+        if json.loads((parent / "manifest.json").read_text("utf8")).get("protocol") != log.get(
+            "protocol"
+        ):
+            raise ValueError("DPO 与参考适配器的正文协议不一致")
         log.update(sft=str(a.sft.resolve()), parent=digest(parent / "adapter_model.safetensors"))
+    elif init_sft:
+        from .preference_trainer import source
+
+        parent = source(init_sft, a.base, [])
+        previous = json.loads((init_sft / "metrics.json").read_text("utf8"))
+        groups = {
+            r["group_id"]: r["split"] for r in read(Path(previous["snapshot"]) / "metadata.jsonl")
+        }
+        if any(groups.get(r["group_id"], r["split"]) != r["split"] for r in meta + cases):
+            raise ValueError("续训样本与初始 SFT 跨集")
+        prev = json.loads((parent / "manifest.json").read_text("utf8"))
+        if prev.get("protocol") != log.get("protocol"):
+            raise ValueError("续训协议不一致")
+        log.update(
+            init_sft=str(init_sft.resolve()), parent=digest(parent / "adapter_model.safetensors")
+        )
     resume = None
     if a.resume:
         old = json.loads((a.resume.parent / "metrics.json").read_text("utf8"))
-        if any(old.get(k) != log.get(k) for k in ("stage", "data", "overfit", "parent", "base")):
+        if old.get("sft_lr") != lr:
+            raise ValueError("恢复学习率不符")
+        if dpo and old.get("dpo", {"lr": 5e-6, "beta": 0.1, "epochs": 1}) != options:
+            raise ValueError("恢复 DPO 配置不符")
+        if any(
+            old.get(k) != log.get(k)
+            for k in ("stage", "data", "overfit", "parent", "base", "protocol")
+        ):
             raise ValueError("恢复配置不符")
         resume = str(a.resume.resolve())
         log["resume"] = resume
@@ -120,10 +188,10 @@ def execute(a, out, log):
         seed=42,
         per_device_train_batch_size=1,
         per_device_eval_batch_size=1,
-        gradient_accumulation_steps=4 if dpo else 1 if a.overfit else 8,
-        num_train_epochs=1 if dpo else 6 if a.overfit else 2,
-        learning_rate=5e-6 if dpo else 3e-4 if a.overfit else 1e-4,
-        warmup_ratio=0 if dpo or a.overfit else 0.05,
+        gradient_accumulation_steps=4 if dpo or init_sft else 1 if a.overfit else 8,
+        num_train_epochs=options["epochs"] if dpo else 1 if init_sft else 6 if a.overfit else 2,
+        learning_rate=lr or (options["lr"] if dpo else 3e-4 if a.overfit else 1e-4),
+        warmup_ratio=0 if dpo or init_sft or a.overfit else 0.05,
         lr_scheduler_type="linear",
         max_grad_norm=1.0,
         optim="adamw_torch",
@@ -139,7 +207,7 @@ def execute(a, out, log):
         report_to="tensorboard",
         logging_dir=str(out / "events"),
         max_length=info["budget"],
-        load_best_model_at_end=True,
+        load_best_model_at_end=not (dpo and options["epochs"] > 1),
         metric_for_best_model="eval_loss",
         greater_is_better=False,
     )
@@ -149,7 +217,7 @@ def execute(a, out, log):
         model.set_adapter("default")
         config = DPOConfig(
             **common,
-            beta=0.1,
+            beta=options["beta"],
             loss_type="sigmoid",
             model_adapter_name="default",
             ref_adapter_name="reference",
@@ -157,16 +225,20 @@ def execute(a, out, log):
         )
         cls = PairTrainer
     else:
-        model = get_peft_model(
-            base,
-            LoraConfig(
-                task_type="CAUSAL_LM",
-                r=8,
-                lora_alpha=16,
-                lora_dropout=0.05,
-                target_modules=["q_proj", "v_proj"],
-                bias="none",
-            ),
+        model = (
+            PeftModel.from_pretrained(base, parent, is_trainable=True, local_files_only=True)
+            if init_sft
+            else get_peft_model(
+                base,
+                LoraConfig(
+                    task_type="CAUSAL_LM",
+                    r=8,
+                    lora_alpha=16,
+                    lora_dropout=0.05,
+                    target_modules=["q_proj", "v_proj"],
+                    bias="none",
+                ),
+            )
         )
         config = SFTConfig(
             **common,
@@ -215,15 +287,26 @@ def execute(a, out, log):
         raise ValueError("损失未下降")
     if dpo:
         probe(trainer, parent, log, ref)
+        log["export_step"] = trainer.state.global_step
     model.eval()
     model.gradient_checkpointing_disable()
     dest = out / "adapter"
     model.save_pretrained(dest, selected_adapters=["default"], save_embedding_layers=False)
-    dump(dest / "manifest.json", {**identity(a.base), "version": "M2" if dpo else "M1"})
+    manifest = {**identity(a.base), "version": "M2" if dpo else "M1"}
+    if body_only:
+        manifest["protocol"] = PROTOCOL
+    dump(dest / "manifest.json", manifest)
     log["weights"] = digest(dest / "adapter_model.safetensors")
     dump(out / "metrics.json", log)
     from .validation import compare
 
+    if a.probe_per_scene and not a.overfit:
+        cases = [
+            m
+            for scene in sorted({m["scene"] for m in cases})
+            for m in [x for x in cases if x["scene"] == scene][: a.probe_per_scene]
+        ]
+        log["generation_subset"] = [m["id"] for m in cases]
     compare(model, tok, cases, valid, out, log)
 
 

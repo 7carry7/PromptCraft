@@ -8,6 +8,7 @@ from pathlib import Path
 
 from ..core.engine import generate
 from ..data.chat import encode, merge, prompt
+from ..data import body
 from ..paths import LOCAL
 
 MODELS = {"qwen4": "Qwen/Qwen3-4B-Instruct-2507", "qwen17": "Qwen/Qwen3-1.7B"}
@@ -44,6 +45,10 @@ def tokenizer(key):
 def adapter_path(key, version):
     path = LOCAL / "adapters" / key / version
     info = json.loads((path / "manifest.json").read_text("utf8"))
+    if not isinstance(info, dict):
+        raise ValueError("适配器清单格式错误")
+    if info.get("protocol") == body.PROTOCOL:
+        info.pop("protocol")
     if (
         info != {**identity(key), "version": version}
         or not (path / "adapter_model.safetensors").exists()
@@ -124,6 +129,7 @@ def call(messages, key, version, budget, prefix=""):
             do_sample=False,
             max_new_tokens=min(2048, budget - len(ids)),
             pad_token_id=tok.eos_token_id,
+            **(body.decoding(len(ids)) if messages[0]["content"] == body.SYSTEM else {}),
         )
     return prefix + tok.decode(y[0, len(ids) :], skip_special_tokens=True)
 
@@ -166,12 +172,31 @@ def infer(req, version="B1", key="qwen4", budget=4096, backend=None):
             base.status = "draft"
             base.notes.append(str(exc))
             return base, trace
-        prefix = response_prefix(messages, base)
+        protocol = None
+        if version in ("M1", "M2") and not backend:
+            try:
+                path = adapter_path(key, version)
+                protocol = json.loads((path / "manifest.json").read_text("utf8")).get("protocol")
+            except (OSError, ValueError, KeyError):
+                unload()
+                trace["failure"] = "请检查本地权重与适配器文件"
+                base.status = "draft"
+                base.notes.insert(0, f"{version} 未成功，使用 B1 可编辑草稿。" + trace["failure"])
+                return base, trace
+        if protocol == body.PROTOCOL:
+            messages = body.messages(messages)
+            trace["protocol"] = protocol
+            prefix = ""
+        else:
+            prefix = response_prefix(messages, base)
         trace["prefill"] = prefix
         for attempt in range(2):
             try:
-                raw = (backend(messages, key, version, budget) if backend else
-                       call(messages, key, version, budget, prefix))
+                raw = (
+                    backend(messages, key, version, budget)
+                    if backend
+                    else call(messages, key, version, budget, prefix)
+                )
             except TooLong as e:
                 if attempt:
                     trace["failure"] = "修复超预算"
@@ -190,9 +215,15 @@ def infer(req, version="B1", key="qwen4", budget=4096, backend=None):
                 break
             trace["attempts"].append({"raw": raw})
             try:
-                out = merge(req, base, json.loads(raw))
+                out = (
+                    body.restore(req, base, raw, allow_wrapper=True)
+                    if protocol == body.PROTOCOL
+                    else merge(req, base, json.loads(raw))
+                )
                 trace.update(actual=version, success=True)
-                out.notes.append(f"{key} · {version} · " + ("修复后通过" if attempt else "首次通过"))
+                out.notes.append(
+                    f"{key} · {version} · " + ("修复后通过" if attempt else "首次通过")
+                )
                 return out, trace
             except (ValueError, TypeError, KeyError) as exc:
                 error = str(exc)[:240]

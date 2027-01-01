@@ -1,0 +1,1046 @@
+{
+  "selection": "beta",
+  "plan": {
+    "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+    "grid": {
+      "quality": [
+        5e-06,
+        0.1,
+        1
+      ],
+      "lr": [
+        2e-05,
+        0.1,
+        1
+      ],
+      "beta": [
+        5e-06,
+        0.2,
+        1
+      ],
+      "epochs": [
+        5e-06,
+        0.1,
+        2
+      ]
+    },
+    "selection": "highest validation accuracy, then lowest unscaled negative mean margin, then grid order",
+    "hashes": {
+      "test.jsonl": "cb791b54fdf523c88fa224c1bab99aacf5da265d69b4c043e6d8d9d17aa1ed4e",
+      "train.jsonl": "dff0175d76ec669f1f6d69a3ad8412fa52cf06f470bd31250f67739f462bd49b",
+      "validation.jsonl": "2acedd4e877c90d9d512a0c65b1e241544476b4ffe6e25ff04cdfc14845dd2ea"
+    }
+  },
+  "blind": "ab0c3e24c80699cd468064fc7ed78e0b25d03a4d51b883989cdd31e724eb69a7",
+  "unique": 116,
+  "training": {
+    "old": {
+      "settings": {
+        "lr": 5e-06,
+        "epochs": 1,
+        "beta": 0.1
+      },
+      "weights": "d91c4818b5319eb33b5f7c3ed3dc0a5d6d2830e1deeed04a4428839a1246a6c8",
+      "peak_mib": 3975,
+      "steps": 21,
+      "change": 0.029395645976965874,
+      "initial": {
+        "reference": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "policy": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -24.779151916503906,
+        -19.367982864379883
+      ],
+      "reload": true,
+      "train_hash": "16984dd203a798b532b8d7f5e69e8441592c06f735806cc3aa61f627a22a337e",
+      "validation_hash": "5bd04e5508eb6ba6c7b7f38f7f33edbb06bc5d98324caf803d082dfb566981e3",
+      "train_pairs": 84,
+      "validation_pairs": 20,
+      "mean_delta": 4.892857142857143,
+      "mean_abs_delta": 13.630952380952381,
+      "max_abs_delta": 84,
+      "within5": 25,
+      "equal": 1,
+      "evaluations": [
+        {
+          "step": 21,
+          "accuracy": 0.4000000059604645,
+          "loss": 0.7060679197311401,
+          "margin": -0.024314220994710922,
+          "unscaled": -0.24314220994710922
+        }
+      ]
+    },
+    "quality": {
+      "settings": {
+        "lr": 5e-06,
+        "beta": 0.1,
+        "epochs": 1
+      },
+      "weights": "a44c6b62ef35443a73bf9739468169087245fedc44b9bf0a06ab0f3801257b43",
+      "peak_mib": 4118,
+      "steps": 21,
+      "change": 0.04711028524108627,
+      "initial": {
+        "reference": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "policy": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -24.779151916503906,
+        -19.367982864379883
+      ],
+      "reload": true,
+      "train_hash": "6f145f95eb103ffc0273229e7c444989eff8d17c0289072b55e73035d76b506c",
+      "validation_hash": "5bd04e5508eb6ba6c7b7f38f7f33edbb06bc5d98324caf803d082dfb566981e3",
+      "train_pairs": 84,
+      "validation_pairs": 20,
+      "mean_delta": 0.34523809523809523,
+      "mean_abs_delta": 0.5357142857142857,
+      "max_abs_delta": 2,
+      "within5": 84,
+      "equal": 47,
+      "evaluations": [
+        {
+          "step": 21,
+          "accuracy": 0.3499999940395355,
+          "loss": 0.7111079692840576,
+          "margin": -0.03445703908801079,
+          "unscaled": -0.3445703908801079
+        }
+      ]
+    },
+    "lr": {
+      "settings": {
+        "lr": 2e-05,
+        "beta": 0.1,
+        "epochs": 1
+      },
+      "weights": "860ef3682cd11e124f5a197a347d8bda46a914214dfd47e981a512e5459e3132",
+      "peak_mib": 4118,
+      "steps": 21,
+      "change": 0.18726836390705098,
+      "initial": {
+        "reference": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "policy": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -24.779151916503906,
+        -19.367982864379883
+      ],
+      "reload": true,
+      "train_hash": "6f145f95eb103ffc0273229e7c444989eff8d17c0289072b55e73035d76b506c",
+      "validation_hash": "5bd04e5508eb6ba6c7b7f38f7f33edbb06bc5d98324caf803d082dfb566981e3",
+      "train_pairs": 84,
+      "validation_pairs": 20,
+      "mean_delta": 0.34523809523809523,
+      "mean_abs_delta": 0.5357142857142857,
+      "max_abs_delta": 2,
+      "within5": 84,
+      "equal": 47,
+      "evaluations": [
+        {
+          "step": 21,
+          "accuracy": 0.25,
+          "loss": 0.7226888537406921,
+          "margin": -0.05354522541165352,
+          "unscaled": -0.5354522541165352
+        }
+      ]
+    },
+    "beta": {
+      "settings": {
+        "lr": 5e-06,
+        "beta": 0.2,
+        "epochs": 1
+      },
+      "weights": "e1648106ebd81f9cf84b6b01ae4c0ceea407e7b2cf039364f7772c313c737f79",
+      "peak_mib": 4118,
+      "steps": 21,
+      "change": 0.047153888443375806,
+      "initial": {
+        "reference": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "policy": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -24.779151916503906,
+        -19.367982864379883
+      ],
+      "reload": true,
+      "train_hash": "6f145f95eb103ffc0273229e7c444989eff8d17c0289072b55e73035d76b506c",
+      "validation_hash": "5bd04e5508eb6ba6c7b7f38f7f33edbb06bc5d98324caf803d082dfb566981e3",
+      "train_pairs": 84,
+      "validation_pairs": 20,
+      "mean_delta": 0.34523809523809523,
+      "mean_abs_delta": 0.5357142857142857,
+      "max_abs_delta": 2,
+      "within5": 84,
+      "equal": 47,
+      "evaluations": [
+        {
+          "step": 21,
+          "accuracy": 0.4000000059604645,
+          "loss": 0.717943012714386,
+          "margin": -0.03889679163694382,
+          "unscaled": -0.19448395818471909
+        }
+      ]
+    },
+    "epochs": {
+      "settings": {
+        "lr": 5e-06,
+        "beta": 0.1,
+        "epochs": 2
+      },
+      "weights": "443c3e737cb40f0d8b5f14fca8910fd2902f8a95ad930a7d9d7a85755b24b63d",
+      "peak_mib": 4118,
+      "steps": 42,
+      "change": 0.0862618122856353,
+      "initial": {
+        "reference": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "policy": [
+          -24.779151916503906,
+          -19.367982864379883
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -24.779151916503906,
+        -19.367982864379883
+      ],
+      "reload": true,
+      "train_hash": "6f145f95eb103ffc0273229e7c444989eff8d17c0289072b55e73035d76b506c",
+      "validation_hash": "5bd04e5508eb6ba6c7b7f38f7f33edbb06bc5d98324caf803d082dfb566981e3",
+      "train_pairs": 84,
+      "validation_pairs": 20,
+      "mean_delta": 0.34523809523809523,
+      "mean_abs_delta": 0.5357142857142857,
+      "max_abs_delta": 2,
+      "within5": 84,
+      "equal": 47,
+      "evaluations": [
+        {
+          "step": 21,
+          "accuracy": 0.25,
+          "loss": 0.7137116193771362,
+          "margin": -0.03904504328966141,
+          "unscaled": -0.3904504328966141
+        },
+        {
+          "step": 42,
+          "accuracy": 0.25,
+          "loss": 0.7277534008026123,
+          "margin": -0.06581088155508041,
+          "unscaled": -0.6581088155508041
+        }
+      ]
+    }
+  },
+  "challenge": {
+    "M1": {
+      "errors": [
+        "unseen-ad_video-0",
+        "unseen-ad_video-4",
+        "unseen-ad_video-5",
+        "unseen-ad_video-10",
+        "unseen-ad_video-14",
+        "unseen-ad_video-15"
+      ],
+      "all": {
+        "n": 40,
+        "correct": 34,
+        "improved": 0,
+        "mean_change": 0.0
+      },
+      "ppt": {
+        "n": 20,
+        "correct": 20,
+        "improved": 0,
+        "mean_change": 0.0
+      },
+      "ad_video": {
+        "n": 20,
+        "correct": 14,
+        "improved": 0,
+        "mean_change": 0.0
+      }
+    },
+    "old": {
+      "errors": [
+        "unseen-ad_video-0",
+        "unseen-ad_video-4",
+        "unseen-ad_video-5",
+        "unseen-ad_video-10",
+        "unseen-ad_video-14",
+        "unseen-ad_video-15"
+      ],
+      "all": {
+        "n": 40,
+        "correct": 34,
+        "improved": 22,
+        "mean_change": -0.017636966705322266
+      },
+      "ppt": {
+        "n": 20,
+        "correct": 20,
+        "improved": 9,
+        "mean_change": -0.05304794311523438
+      },
+      "ad_video": {
+        "n": 20,
+        "correct": 14,
+        "improved": 13,
+        "mean_change": 0.017774009704589845
+      }
+    },
+    "quality": {
+      "errors": [
+        "unseen-ad_video-0",
+        "unseen-ad_video-4",
+        "unseen-ad_video-5",
+        "unseen-ad_video-10",
+        "unseen-ad_video-14",
+        "unseen-ad_video-15"
+      ],
+      "all": {
+        "n": 40,
+        "correct": 34,
+        "improved": 27,
+        "mean_change": 0.14930315017700196
+      },
+      "ppt": {
+        "n": 20,
+        "correct": 20,
+        "improved": 17,
+        "mean_change": 0.269354248046875
+      },
+      "ad_video": {
+        "n": 20,
+        "correct": 14,
+        "improved": 10,
+        "mean_change": 0.029252052307128906
+      }
+    },
+    "lr": {
+      "errors": [
+        "unseen-ad_video-0",
+        "unseen-ad_video-4",
+        "unseen-ad_video-5",
+        "unseen-ad_video-10",
+        "unseen-ad_video-14",
+        "unseen-ad_video-15"
+      ],
+      "all": {
+        "n": 40,
+        "correct": 34,
+        "improved": 30,
+        "mean_change": 0.6240405082702637
+      },
+      "ppt": {
+        "n": 20,
+        "correct": 20,
+        "improved": 18,
+        "mean_change": 0.942022705078125
+      },
+      "ad_video": {
+        "n": 20,
+        "correct": 14,
+        "improved": 12,
+        "mean_change": 0.30605831146240237
+      }
+    },
+    "beta": {
+      "errors": [
+        "unseen-ad_video-0",
+        "unseen-ad_video-4",
+        "unseen-ad_video-5",
+        "unseen-ad_video-10",
+        "unseen-ad_video-14",
+        "unseen-ad_video-15"
+      ],
+      "all": {
+        "n": 40,
+        "correct": 34,
+        "improved": 33,
+        "mean_change": 0.18455944061279297
+      },
+      "ppt": {
+        "n": 20,
+        "correct": 20,
+        "improved": 19,
+        "mean_change": 0.29074745178222655
+      },
+      "ad_video": {
+        "n": 20,
+        "correct": 14,
+        "improved": 14,
+        "mean_change": 0.07837142944335937
+      }
+    },
+    "epochs": {
+      "errors": [
+        "unseen-ad_video-0",
+        "unseen-ad_video-4",
+        "unseen-ad_video-5",
+        "unseen-ad_video-10",
+        "unseen-ad_video-14",
+        "unseen-ad_video-15"
+      ],
+      "all": {
+        "n": 40,
+        "correct": 34,
+        "improved": 29,
+        "mean_change": 0.29564380645751953
+      },
+      "ppt": {
+        "n": 20,
+        "correct": 20,
+        "improved": 18,
+        "mean_change": 0.5030136108398438
+      },
+      "ad_video": {
+        "n": 20,
+        "correct": 14,
+        "improved": 11,
+        "mean_change": 0.08827400207519531
+      }
+    }
+  },
+  "challenge_hash": "e5042284f5635fab1ac96ef0e32194bde408e0b66910ff397ce8d2a0b62ce88e",
+  "test": {
+    "M1": {
+      "all": {
+        "n": 40,
+        "strict": 32,
+        "compatible": 38,
+        "eos": 40,
+        "tokens": 86.825,
+        "repeat4": 0.0067638959914924305,
+        "unsupported": 9,
+        "conflict": 5,
+        "missing": 2,
+        "full": 25,
+        "content_only": 27,
+        "severe": 14
+      },
+      "ppt": {
+        "n": 20,
+        "strict": 12,
+        "compatible": 18,
+        "eos": 20,
+        "tokens": 95.3,
+        "repeat4": 0.008458163095591525,
+        "unsupported": 6,
+        "conflict": 1,
+        "missing": 2,
+        "full": 11,
+        "content_only": 13,
+        "severe": 8
+      },
+      "ad_video": {
+        "n": 20,
+        "strict": 20,
+        "compatible": 20,
+        "eos": 20,
+        "tokens": 78.35,
+        "repeat4": 0.005069628887393335,
+        "unsupported": 3,
+        "conflict": 4,
+        "missing": 0,
+        "full": 14,
+        "content_only": 14,
+        "severe": 6
+      }
+    },
+    "old": {
+      "all": {
+        "n": 40,
+        "strict": 34,
+        "compatible": 39,
+        "eos": 40,
+        "tokens": 89,
+        "repeat4": 0.006380666558424503,
+        "unsupported": 8,
+        "conflict": 6,
+        "missing": 0,
+        "full": 27,
+        "content_only": 28,
+        "severe": 13
+      },
+      "ppt": {
+        "n": 20,
+        "strict": 14,
+        "compatible": 19,
+        "eos": 20,
+        "tokens": 100.1,
+        "repeat4": 0.00866502959444635,
+        "unsupported": 6,
+        "conflict": 1,
+        "missing": 0,
+        "full": 13,
+        "content_only": 14,
+        "severe": 7
+      },
+      "ad_video": {
+        "n": 20,
+        "strict": 20,
+        "compatible": 20,
+        "eos": 20,
+        "tokens": 77.9,
+        "repeat4": 0.004096303522402656,
+        "unsupported": 2,
+        "conflict": 5,
+        "missing": 0,
+        "full": 14,
+        "content_only": 14,
+        "severe": 6
+      }
+    },
+    "quality": {
+      "all": {
+        "n": 40,
+        "strict": 32,
+        "compatible": 38,
+        "eos": 40,
+        "tokens": 88.3,
+        "repeat4": 0.009933681359739339,
+        "unsupported": 8,
+        "conflict": 6,
+        "missing": 2,
+        "full": 24,
+        "content_only": 26,
+        "severe": 14
+      },
+      "ppt": {
+        "n": 20,
+        "strict": 12,
+        "compatible": 18,
+        "eos": 20,
+        "tokens": 97.35,
+        "repeat4": 0.013980279866273908,
+        "unsupported": 6,
+        "conflict": 1,
+        "missing": 2,
+        "full": 10,
+        "content_only": 12,
+        "severe": 8
+      },
+      "ad_video": {
+        "n": 20,
+        "strict": 20,
+        "compatible": 20,
+        "eos": 20,
+        "tokens": 79.25,
+        "repeat4": 0.005887082853204767,
+        "unsupported": 2,
+        "conflict": 5,
+        "missing": 0,
+        "full": 14,
+        "content_only": 14,
+        "severe": 6
+      }
+    },
+    "beta": {
+      "all": {
+        "n": 40,
+        "strict": 34,
+        "compatible": 38,
+        "eos": 40,
+        "tokens": 90.1,
+        "repeat4": 0.005384707224854018,
+        "unsupported": 8,
+        "conflict": 5,
+        "missing": 2,
+        "full": 25,
+        "content_only": 27,
+        "severe": 13
+      },
+      "ppt": {
+        "n": 20,
+        "strict": 14,
+        "compatible": 18,
+        "eos": 20,
+        "tokens": 99.65,
+        "repeat4": 0.006736349997011548,
+        "unsupported": 6,
+        "conflict": 1,
+        "missing": 2,
+        "full": 10,
+        "content_only": 12,
+        "severe": 8
+      },
+      "ad_video": {
+        "n": 20,
+        "strict": 20,
+        "compatible": 20,
+        "eos": 20,
+        "tokens": 80.55,
+        "repeat4": 0.004033064452696489,
+        "unsupported": 2,
+        "conflict": 4,
+        "missing": 0,
+        "full": 15,
+        "content_only": 15,
+        "severe": 5
+      }
+    }
+  },
+  "selected_vs": {
+    "M1": {
+      "up": 1,
+      "down": 1,
+      "tied": 38,
+      "identical": 13
+    },
+    "old": {
+      "up": 3,
+      "down": 5,
+      "tied": 32,
+      "identical": 12
+    },
+    "quality": {
+      "up": 2,
+      "down": 1,
+      "tied": 37,
+      "identical": 14
+    }
+  },
+  "ratings": [
+    {
+      "id": "unseen-ppt-6",
+      "task": "task-1",
+      "codes": {
+        "M1": "f",
+        "old": "f",
+        "quality": "f",
+        "beta": "f"
+      }
+    },
+    {
+      "id": "unseen-ad_video-1",
+      "task": "task-1",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-2",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-14",
+      "task": "task-4",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-9",
+      "task": "task-4",
+      "codes": {
+        "M1": "f",
+        "old": "f",
+        "quality": "f",
+        "beta": "f"
+      }
+    },
+    {
+      "id": "unseen-ad_video-11",
+      "task": "task-1",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-3",
+      "task": "task-3",
+      "codes": {
+        "M1": "-x",
+        "old": "-x",
+        "quality": "-x",
+        "beta": "-x"
+      }
+    },
+    {
+      "id": "unseen-ppt-11",
+      "task": "task-1",
+      "codes": {
+        "M1": "f",
+        "old": "f",
+        "quality": "f",
+        "beta": "f"
+      }
+    },
+    {
+      "id": "unseen-ppt-8",
+      "task": "task-3",
+      "codes": {
+        "M1": "-",
+        "old": "f",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-3",
+      "task": "task-3",
+      "codes": {
+        "M1": "f",
+        "old": "f",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-17",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-1",
+      "task": "task-1",
+      "codes": {
+        "M1": "f",
+        "old": "f",
+        "quality": "f",
+        "beta": "f"
+      }
+    },
+    {
+      "id": "unseen-ad_video-12",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-17",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-6",
+      "task": "task-1",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-4",
+      "task": "task-4",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-12",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-0",
+      "task": "task-0",
+      "codes": {
+        "M1": "c",
+        "old": "c",
+        "quality": "c",
+        "beta": "c"
+      }
+    },
+    {
+      "id": "unseen-ad_video-7",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-16",
+      "task": "task-1",
+      "codes": {
+        "M1": "fc",
+        "old": "fc",
+        "quality": "fc",
+        "beta": "fc"
+      }
+    },
+    {
+      "id": "unseen-ppt-0",
+      "task": "task-0",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "m",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-10",
+      "task": "task-0",
+      "codes": {
+        "M1": "fc",
+        "old": "fc",
+        "quality": "fc",
+        "beta": "fc"
+      }
+    },
+    {
+      "id": "unseen-ad_video-13",
+      "task": "task-3",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-10",
+      "task": "task-0",
+      "codes": {
+        "M1": "-x",
+        "old": "-",
+        "quality": "-x",
+        "beta": "-x"
+      }
+    },
+    {
+      "id": "unseen-ad_video-18",
+      "task": "task-3",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-15",
+      "task": "task-0",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-5",
+      "task": "task-0",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-8",
+      "task": "task-3",
+      "codes": {
+        "M1": "f",
+        "old": "-",
+        "quality": "f",
+        "beta": "f"
+      }
+    },
+    {
+      "id": "unseen-ad_video-2",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "c",
+        "quality": "c",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-9",
+      "task": "task-4",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-14",
+      "task": "task-4",
+      "codes": {
+        "M1": "fm",
+        "old": "-",
+        "quality": "f",
+        "beta": "f"
+      }
+    },
+    {
+      "id": "unseen-ad_video-5",
+      "task": "task-0",
+      "codes": {
+        "M1": "c",
+        "old": "c",
+        "quality": "c",
+        "beta": "c"
+      }
+    },
+    {
+      "id": "unseen-ppt-7",
+      "task": "task-2",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ppt-19",
+      "task": "task-4",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "m"
+      }
+    },
+    {
+      "id": "unseen-ppt-13",
+      "task": "task-3",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-19",
+      "task": "task-4",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-15",
+      "task": "task-0",
+      "codes": {
+        "M1": "c",
+        "old": "c",
+        "quality": "c",
+        "beta": "c"
+      }
+    },
+    {
+      "id": "unseen-ppt-4",
+      "task": "task-4",
+      "codes": {
+        "M1": "m",
+        "old": "-",
+        "quality": "m",
+        "beta": "m"
+      }
+    },
+    {
+      "id": "unseen-ppt-18",
+      "task": "task-3",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    },
+    {
+      "id": "unseen-ad_video-16",
+      "task": "task-1",
+      "codes": {
+        "M1": "-",
+        "old": "-",
+        "quality": "-",
+        "beta": "-"
+      }
+    }
+  ]
+}

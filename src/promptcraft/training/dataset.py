@@ -18,7 +18,39 @@ def snapshot(path, key):
     return info
 
 
-def prepare(path, info, tok, stage, split):
+def check_counterfactual(path, meta):
+    """Only admit explicitly authored, reversible synthetic preferences."""
+    from ..data.body import project
+
+    groups = set()
+    for split in ("train", "validation"):
+        rows = read(path / f"{split}-dpo.jsonl")
+        entries = [m for m in meta if m["split"] == split]
+        if len(entries) != len(rows) or not rows or len(rows) % 2:
+            raise ValueError("反事实配对缺失")
+        for i in range(0, len(rows), 2):
+            a, b = entries[i : i + 2]
+            x, y = [project(r) for r in rows[i : i + 2]]
+            if (
+                a["group_id"] != b["group_id"]
+                or a["group_id"] in groups
+                or a["scene"] != b["scene"]
+                or any(
+                    m["source"] != "synthetic"
+                    or m.get("history_id")
+                    or m["template"] != "counterfactual-v1"
+                    for m in (a, b)
+                )
+                or x["prompt"] == y["prompt"]
+                or x["chosen"] == x["rejected"]
+                or x["chosen"] != y["rejected"]
+                or x["rejected"] != y["chosen"]
+            ):
+                raise ValueError("反事实答案未对调或来源不符")
+            groups.add(a["group_id"])
+
+
+def prepare(path, info, tok, stage, split, body_only=False):
     name = f"{split}-{stage}.jsonl"
     if name not in info["hashes"]:
         raise ValueError("缺少独立数据 " + name)
@@ -41,6 +73,10 @@ def prepare(path, info, tok, stage, split):
             or not all(m[k] is True for k in ("reviewed", "authorized", "redacted"))
         ):
             raise ValueError("元数据未通过 " + m["id"])
+        if body_only:
+            from ..data.body import project
+
+            row = project(row)
         x, lengths = {}, {}
         for side in ["completion"] if stage == "sft" else ["chosen", "rejected"]:
             answer = row[side]

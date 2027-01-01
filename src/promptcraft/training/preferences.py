@@ -4,6 +4,7 @@ from ..core.models import render
 from ..paths import LOCAL
 from ..storage.store import Store
 from ..data.chat import merge, compact
+from ..data import body
 from ..data.pipeline import Sample, read, write, digest, audit
 
 
@@ -43,9 +44,11 @@ def candidates(a):
     rng = random.SystemRandom()
     sheet, private, excluded = [], [], []
     budget = log["data"]["budget"]
-    for start in range(0, len(rows), 4):
-        group = rows[start : start + 4]
-        features = [inputs(tok, r.request) for r in group]
+    body_only = log.get("protocol") == body.PROTOCOL
+    size = getattr(a, "batch", 4)
+    for start in range(0, len(rows), size):
+        group = rows[start : start + size]
+        features = [inputs(tok, r.request, log.get("protocol")) for r in group]
         width = max(len(x[2]) for x in features)
         if width >= budget:
             raise ValueError("候选超预算")
@@ -62,17 +65,19 @@ def candidates(a):
                 top_p=0.9,
                 num_return_sequences=2,
                 use_cache=True,
-                max_new_tokens=min(2048, budget - width),
+                max_new_tokens=min(getattr(a, "limit", 2048), budget - width),
                 pad_token_id=tok.pad_token_id,
+                **(body.decoding(width) if body_only else {}),
             )
         for i, (r, (template, prefix, _)) in enumerate(zip(group, features)):
             pair = []
             try:
                 for y in ys[2 * i : 2 * i + 2]:
-                    result = merge(
-                        r.request,
-                        template,
-                        json.loads(prefix + tok.decode(y[width:], skip_special_tokens=True)),
+                    raw = prefix + tok.decode(y[width:], skip_special_tokens=True)
+                    result = (
+                        body.restore(r.request, template, raw, allow_wrapper=True)
+                        if log.get("protocol") == body.PROTOCOL
+                        else merge(r.request, template, json.loads(raw))
                     )
                     pair.append(result)
                 if render(pair[0]) == render(pair[1]):

@@ -1,0 +1,503 @@
+{
+  "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+  "weights": "d91c4818b5319eb33b5f7c3ed3dc0a5d6d2830e1deeed04a4428839a1246a6c8",
+  "protocol": "body-v1",
+  "steps": 21,
+  "peak_mib": 3975,
+  "initial": {
+    "reference": [
+      -24.779151916503906,
+      -19.367982864379883
+    ],
+    "policy": [
+      -24.779151916503906,
+      -19.367982864379883
+    ],
+    "margin": 0.0,
+    "loss": 0.6931471824645996
+  },
+  "reference_after": [
+    -24.779151916503906,
+    -19.367982864379883
+  ],
+  "change_l2": 0.029395645976965874,
+  "reload": true,
+  "frozen": {
+    "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+    "input": "e930af28b70683f6477ec25bfbb944cab5718651f872a407e4aa26bf3d25352b",
+    "test": "6192582f0424808e0b06152a47c4066513f3da46628c04aef820f023d6150b54",
+    "criteria": [
+      "事实及约束",
+      "可执行细节",
+      "重复"
+    ]
+  },
+  "review": "14eecba9929039af17266ee605ad19af680243ac89710709fd5c230ee251a3ba",
+  "blind": "383a1996835d43434187b9e648b12675c5d89801f9da5ce2f86f485c1576b511",
+  "eval": [
+    {
+      "eval_loss": 0.7060679197311401,
+      "eval_runtime": 16.1886,
+      "eval_samples_per_second": 1.235,
+      "eval_steps_per_second": 1.235,
+      "eval_rewards/chosen": -0.006534080021083355,
+      "eval_rewards/rejected": 0.017780141904950142,
+      "eval_rewards/accuracies": 0.4000000059604645,
+      "eval_rewards/margins": -0.024314220994710922,
+      "eval_logps/chosen": -27.109018325805664,
+      "eval_logps/rejected": -26.48360252380371,
+      "eval_logits/chosen": -2.292569398880005,
+      "eval_logits/rejected": -2.275770425796509,
+      "epoch": 1.0,
+      "step": 21
+    }
+  ],
+  "votes": {
+    "neither": 6,
+    "right": 54,
+    "left": 50,
+    "tie": 10
+  },
+  "excluded": {},
+  "train": {
+    "n": 84,
+    "scenes": {
+      "ppt": 46,
+      "ad_video": 38
+    },
+    "chosen": 67.73809523809524,
+    "rejected": 62.845238095238095,
+    "delta": 4.892857142857143
+  },
+  "validation": {
+    "n": 20,
+    "scenes": {
+      "ad_video": 11,
+      "ppt": 9
+    },
+    "chosen": 67.85,
+    "rejected": 63.1,
+    "delta": 4.75
+  },
+  "ppt": {
+    "same": 5,
+    "votes": {
+      "M2": 5,
+      "M1": 6,
+      "tie": 8,
+      "neither": 1
+    },
+    "M1": {
+      "n": 20,
+      "strict": 15,
+      "compatible": 20,
+      "eos": 20,
+      "tokens": 80.1,
+      "repeat4": 0.015270189165107733,
+      "unsupported": 6,
+      "conflict": 0,
+      "actionable": 20,
+      "redundant": 2
+    },
+    "M2": {
+      "n": 20,
+      "strict": 15,
+      "compatible": 20,
+      "eos": 20,
+      "tokens": 81.25,
+      "repeat4": 0.015560505260890778,
+      "unsupported": 6,
+      "conflict": 0,
+      "actionable": 20,
+      "redundant": 2
+    }
+  },
+  "ad_video": {
+    "same": 11,
+    "votes": {
+      "neither": 6,
+      "M1": 2,
+      "M2": 3,
+      "tie": 9
+    },
+    "M1": {
+      "n": 20,
+      "strict": 20,
+      "compatible": 20,
+      "eos": 20,
+      "tokens": 74.15,
+      "repeat4": 0.00904804898856495,
+      "unsupported": 2,
+      "conflict": 5,
+      "actionable": 20,
+      "redundant": 0
+    },
+    "M2": {
+      "n": 20,
+      "strict": 20,
+      "compatible": 20,
+      "eos": 20,
+      "tokens": 73.75,
+      "repeat4": 0.005830401459452067,
+      "unsupported": 3,
+      "conflict": 5,
+      "actionable": 20,
+      "redundant": 0
+    }
+  },
+  "all": {
+    "same": 16,
+    "votes": {
+      "M2": 8,
+      "neither": 7,
+      "M1": 8,
+      "tie": 17
+    },
+    "M1": {
+      "n": 40,
+      "strict": 35,
+      "compatible": 40,
+      "eos": 40,
+      "tokens": 77.125,
+      "repeat4": 0.012159119076836342,
+      "unsupported": 8,
+      "conflict": 5,
+      "actionable": 40,
+      "redundant": 2
+    },
+    "M2": {
+      "n": 40,
+      "strict": 35,
+      "compatible": 40,
+      "eos": 40,
+      "tokens": 77.5,
+      "repeat4": 0.010695453360171423,
+      "unsupported": 9,
+      "conflict": 5,
+      "actionable": 40,
+      "redundant": 2
+    }
+  },
+  "ratings": [
+    {
+      "id": "fresh-ppt-78",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-67",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "neither",
+      "M1": "ca",
+      "M2": "ca"
+    },
+    {
+      "id": "fresh-ad_video-73",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "M1",
+      "M1": "a",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ad_video-60",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-71",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "neither",
+      "M1": "ca",
+      "M2": "ca"
+    },
+    {
+      "id": "fresh-ad_video-70",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-62",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-76",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-77",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "M1",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-69",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M1",
+      "M1": "fa",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ppt-72",
+      "scene": "ppt",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-65",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "neither",
+      "M1": "fa",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ppt-64",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-73",
+      "scene": "ppt",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-69",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-61",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M1",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-63",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "neither",
+      "M1": "ca",
+      "M2": "ca"
+    },
+    {
+      "id": "fresh-ad_video-78",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-75",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "neither",
+      "M1": "ca",
+      "M2": "ca"
+    },
+    {
+      "id": "fresh-ppt-65",
+      "scene": "ppt",
+      "same": false,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-66",
+      "scene": "ppt",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-68",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-66",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-60",
+      "scene": "ppt",
+      "same": true,
+      "vote": "tie",
+      "M1": "fa",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ad_video-64",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-62",
+      "scene": "ppt",
+      "same": false,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-63",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M1",
+      "M1": "fa",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ppt-71",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M2",
+      "M1": "far",
+      "M2": "far"
+    },
+    {
+      "id": "fresh-ad_video-72",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-74",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "tie",
+      "M1": "fa",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ppt-76",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M1",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-67",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-79",
+      "scene": "ppt",
+      "same": false,
+      "vote": "tie",
+      "M1": "far",
+      "M2": "far"
+    },
+    {
+      "id": "fresh-ppt-74",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ad_video-79",
+      "scene": "ad_video",
+      "same": true,
+      "vote": "neither",
+      "M1": "ca",
+      "M2": "ca"
+    },
+    {
+      "id": "fresh-ad_video-61",
+      "scene": "ad_video",
+      "same": false,
+      "vote": "M2",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-75",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M1",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-68",
+      "scene": "ppt",
+      "same": false,
+      "vote": "neither",
+      "M1": "fa",
+      "M2": "fa"
+    },
+    {
+      "id": "fresh-ppt-70",
+      "scene": "ppt",
+      "same": false,
+      "vote": "M1",
+      "M1": "a",
+      "M2": "a"
+    },
+    {
+      "id": "fresh-ppt-77",
+      "scene": "ppt",
+      "same": true,
+      "vote": "tie",
+      "M1": "a",
+      "M2": "a"
+    }
+  ]
+}

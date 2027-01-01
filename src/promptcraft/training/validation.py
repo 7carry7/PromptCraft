@@ -5,6 +5,7 @@ from peft import PeftModel
 from ..core.models import Request, Result, render
 from ..core.engine import generate
 from ..data.chat import encode, prompt, merge
+from ..data import body
 from ..data.pipeline import read, write, digest
 from ..generators.runtime import identity, load_base, tokenizer, response_prefix
 from ..evaluation.suite import blind
@@ -28,20 +29,26 @@ def decode(model, tok, ids, limit):
     return y
 
 
-def inputs(tok, req):
+def inputs(tok, req, protocol=None):
     base = generate(req)
     messages = prompt(req, base)
+    if protocol == body.PROTOCOL:
+        return base, "", encode(tok, body.messages(messages))
     prefix = response_prefix(messages, base)
     return base, prefix, encode(tok, messages) + tok.encode(prefix, add_special_tokens=False)
 
 
-def output(model, tok, case, budget, version):
+def output(model, tok, case, budget, version, protocol=None):
     req = Request.model_validate(case["request"])
-    base, prefix, ids = inputs(tok, req)
+    base, prefix, ids = inputs(tok, req, protocol)
     y = decode(model, tok, ids, budget - len(ids))
     raw = prefix + tok.decode(y, skip_special_tokens=True)
     try:
-        text = render(merge(req, base, json.loads(raw)))
+        text = render(
+            body.restore(req, base, raw)
+            if protocol == body.PROTOCOL
+            else merge(req, base, json.loads(raw))
+        )
         error = ""
     except (ValueError, TypeError, KeyError) as e:
         text, error = raw, str(e)
@@ -89,7 +96,7 @@ def compare(model, tok, cases, valid, out, log):
     else:
 
         def run(version):
-            rows = [output(model, tok, m, budget, version) for m in cases]
+            rows = [output(model, tok, m, budget, version, log.get("protocol")) for m in cases]
             write(out / (version + ".jsonl"), rows)
             log[version] = dict(
                 errors=[r["id"] for r in rows if r["error"]],
@@ -137,7 +144,10 @@ def verify_run(path):
     log = json.loads((path / "metrics.json").read_text("utf8"))
     manifest = json.loads((path / "adapter/manifest.json").read_text("utf8"))
     version = "M1" if log["stage"] == "sft" else "M2"
-    if log["status"] != "passed" or manifest != {**identity(log["base"]), "version": version}:
+    expected = {**identity(log["base"]), "version": version}
+    if log.get("protocol") == body.PROTOCOL:
+        expected["protocol"] = body.PROTOCOL
+    if log["status"] != "passed" or manifest != expected:
         raise ValueError("实验未通过或适配器清单不符")
     if version == "M2":
         from .preference_trainer import source

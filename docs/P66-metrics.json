@@ -1,0 +1,2072 @@
+{
+  "plan": {
+    "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+    "hashes": {
+      "test.jsonl": "02761e2e44f975546ecfe743e261f18fa53d377bcf19291b00160050fdf04066",
+      "train.jsonl": "4f21c36a777fa6c34f1beaaa447376af3f5071832020e0fe2bd491b334544a99",
+      "validation.jsonl": "de6c22986f100c755e4cd20029276b87cb60e82ec8c147db3a37df4c3648a9dd"
+    },
+    "snapshots": {
+      "sft": "010ede13f584d65fc5ce5cb3dfdc684d93caa1b394b33dc3fe9f0b05da6cd1e2",
+      "dpo": "4298e2896e2d32c4c87914925bfc40360a71b4e7ac6ed3b219e13b81ebfd8b55"
+    },
+    "primary": "both directions obey the requested contrast and pass compatible validation",
+    "secondary": "strict format, single-side compliance, P65 regression",
+    "seed": 42
+  },
+  "config": {
+    "weights": {
+      "M1": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "P6": "d91c4818b5319eb33b5f7c3ed3dc0a5d6d2830e1deeed04a4428839a1246a6c8",
+      "P65": "e1648106ebd81f9cf84b6b01ae4c0ceea407e7b2cf039364f7772c313c737f79",
+      "sft": "b982b81d4b4faad20e59b156fd62555a15962fbf7297acf37f76529881da2b19",
+      "dpo": "b5287d318fd3a8ffc54534eb3c346235575187c500d6ff6a2c39d4df18c64e75",
+      "mixed": "0a511b95e9d841a7773733440952c036c5dcaaa13cc3c0dac356939d71815b92"
+    },
+    "replay": {
+      "M1": "a729b9da7bbecc6631d90374e95c5f67741950e223293eb308e101ed7e7cee4e",
+      "P6": "f4bab25122f292f708c9b89796e5f813423e361e869fb363d2982f01199f9dc4",
+      "P65": "7c653676d2b7541807725cb62b014bdd9e6306caa7a7c6ebeb6f10c4c99a4c59"
+    },
+    "batch": 20,
+    "limit": 320
+  },
+  "training": {
+    "sft": {
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "weights": "b982b81d4b4faad20e59b156fd62555a15962fbf7297acf37f76529881da2b19",
+      "steps": 25,
+      "peak_mib": 3200,
+      "reload": true,
+      "sft_lr": 5e-05,
+      "change_l2": 0.7771086857817251,
+      "eval": [
+        {
+          "eval_loss": 1.8103687763214111,
+          "eval_runtime": 5.2972,
+          "eval_samples_per_second": 3.776,
+          "eval_steps_per_second": 3.776,
+          "eval_entropy": 2.2043336629867554,
+          "eval_num_tokens": 24268.0,
+          "eval_mean_token_accuracy": 0.592314088344574,
+          "epoch": 1.0,
+          "step": 25
+        }
+      ]
+    },
+    "dpo": {
+      "parent": "e7cd3ef777e5bbd00068ee029d3f61ace06097c85166f944b453f075c8bedb8a",
+      "weights": "b5287d318fd3a8ffc54534eb3c346235575187c500d6ff6a2c39d4df18c64e75",
+      "steps": 25,
+      "peak_mib": 3811,
+      "reload": true,
+      "initial": {
+        "reference": [
+          -83.67585754394531,
+          -110.4745864868164
+        ],
+        "policy": [
+          -83.67585754394531,
+          -110.4745864868164
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -83.67585754394531,
+        -110.4745864868164
+      ],
+      "dpo": {
+        "lr": 5e-06,
+        "beta": 0.2,
+        "epochs": 1
+      },
+      "change_l2": 0.04969138343633777,
+      "eval": [
+        {
+          "eval_loss": 0.6638983488082886,
+          "eval_runtime": 13.8834,
+          "eval_samples_per_second": 1.441,
+          "eval_steps_per_second": 1.441,
+          "eval_rewards/chosen": -0.006724776234477758,
+          "eval_rewards/rejected": -0.06783081591129303,
+          "eval_rewards/accuracies": 0.8500000238418579,
+          "eval_rewards/margins": 0.061106037348508835,
+          "eval_logps/chosen": -110.52811431884766,
+          "eval_logps/rejected": -122.5101318359375,
+          "eval_logits/chosen": -2.0645477771759033,
+          "eval_logits/rejected": -2.019162654876709,
+          "epoch": 1.0,
+          "step": 25
+        }
+      ]
+    },
+    "mixed": {
+      "parent": "b982b81d4b4faad20e59b156fd62555a15962fbf7297acf37f76529881da2b19",
+      "weights": "0a511b95e9d841a7773733440952c036c5dcaaa13cc3c0dac356939d71815b92",
+      "steps": 25,
+      "peak_mib": 3811,
+      "reload": true,
+      "initial": {
+        "reference": [
+          -40.274269104003906,
+          -57.8563346862793
+        ],
+        "policy": [
+          -40.274269104003906,
+          -57.8563346862793
+        ],
+        "margin": 0.0,
+        "loss": 0.6931471824645996
+      },
+      "reference_after": [
+        -40.274269104003906,
+        -57.8563346862793
+      ],
+      "dpo": {
+        "lr": 5e-06,
+        "beta": 0.2,
+        "epochs": 1
+      },
+      "change_l2": 0.05530352817358554,
+      "eval": [
+        {
+          "eval_loss": 0.6477559804916382,
+          "eval_runtime": 13.9707,
+          "eval_samples_per_second": 1.432,
+          "eval_steps_per_second": 1.432,
+          "eval_rewards/chosen": 6.839689012849703e-05,
+          "eval_rewards/rejected": -0.09386078268289566,
+          "eval_rewards/accuracies": 0.949999988079071,
+          "eval_rewards/margins": 0.09392917901277542,
+          "eval_logps/chosen": -77.91194152832031,
+          "eval_logps/rejected": -89.18962097167969,
+          "eval_logits/chosen": -1.7568248510360718,
+          "eval_logits/rejected": -1.762286901473999,
+          "epoch": 1.0,
+          "step": 25
+        }
+      ]
+    }
+  },
+  "pairs": {
+    "table": {
+      "M1": {
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 36,
+          "passed": 36,
+          "both": 17,
+          "layout_passed": 36,
+          "layout_both": 17,
+          "tokens": 85.375,
+          "repeat4": 0.0026215116232220005,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 36,
+          "sensitivity": {
+            "0.1": 36,
+            "0.3": 36
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 8,
+          "layout_passed": 17,
+          "layout_both": 8,
+          "tokens": 94.75,
+          "repeat4": 0.0022239397484202896,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 17,
+            "0.3": 17
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 76,
+          "repeat4": 0.0030190834980237113,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20
+        },
+        "axes": {
+          "ad_video-手部": 2,
+          "ad_video-背景": 2,
+          "ad_video-角度": 2,
+          "ad_video-运动": 1,
+          "ad_video-顺序": 2,
+          "ppt-核对": 1,
+          "ppt-立项": 2,
+          "ppt-金额": 1,
+          "ppt-顺序": 2,
+          "ppt-验收": 2
+        }
+      },
+      "P6": {
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 38,
+          "passed": 38,
+          "both": 18,
+          "layout_passed": 38,
+          "layout_both": 18,
+          "tokens": 83.65,
+          "repeat4": 0.0022886415303062764,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 38,
+          "sensitivity": {
+            "0.1": 38,
+            "0.3": 38
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 92.85,
+          "repeat4": 0.0014856295779560546,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 74.45,
+          "repeat4": 0.003091653482656498,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20
+        },
+        "axes": {
+          "ad_video-手部": 2,
+          "ad_video-背景": 2,
+          "ad_video-角度": 2,
+          "ad_video-运动": 1,
+          "ad_video-顺序": 2,
+          "ppt-核对": 2,
+          "ppt-立项": 2,
+          "ppt-金额": 1,
+          "ppt-顺序": 2,
+          "ppt-验收": 2
+        }
+      },
+      "P65": {
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 37,
+          "passed": 37,
+          "both": 17,
+          "layout_passed": 37,
+          "layout_both": 17,
+          "tokens": 85.725,
+          "repeat4": 0.0037381129962803907,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 37,
+          "sensitivity": {
+            "0.1": 37,
+            "0.3": 37
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 19,
+          "passed": 19,
+          "both": 9,
+          "layout_passed": 19,
+          "layout_both": 9,
+          "tokens": 96.75,
+          "repeat4": 0.004054390818389158,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 19,
+          "sensitivity": {
+            "0.1": 19,
+            "0.3": 19
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 74.7,
+          "repeat4": 0.0034218351741716222,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20
+        },
+        "axes": {
+          "ad_video-手部": 2,
+          "ad_video-背景": 2,
+          "ad_video-角度": 2,
+          "ad_video-运动": 0,
+          "ad_video-顺序": 2,
+          "ppt-核对": 2,
+          "ppt-立项": 2,
+          "ppt-金额": 1,
+          "ppt-顺序": 2,
+          "ppt-验收": 2
+        }
+      },
+      "sft": {
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 34,
+          "passed": 34,
+          "both": 14,
+          "layout_passed": 34,
+          "layout_both": 14,
+          "tokens": 70.85,
+          "repeat4": 0.06824804157843507,
+          "echo": 0,
+          "looping": 6,
+          "filtered": 29,
+          "sensitivity": {
+            "0.1": 24,
+            "0.3": 31
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 66.95,
+          "repeat4": 0.05000401919845634,
+          "echo": 0,
+          "looping": 2,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 15
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 74.75,
+          "repeat4": 0.0864920639584138,
+          "echo": 0,
+          "looping": 4,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 11,
+            "0.3": 16
+          },
+          "eos": 20
+        },
+        "axes": {
+          "ad_video-手部": 2,
+          "ad_video-背景": 2,
+          "ad_video-角度": 1,
+          "ad_video-运动": 1,
+          "ad_video-顺序": 1,
+          "ppt-核对": 2,
+          "ppt-立项": 1,
+          "ppt-金额": 1,
+          "ppt-顺序": 2,
+          "ppt-验收": 1
+        }
+      },
+      "dpo": {
+        "all": {
+          "n": 40,
+          "strict": 40,
+          "compatible": 40,
+          "content": 35,
+          "passed": 35,
+          "both": 16,
+          "layout_passed": 35,
+          "layout_both": 16,
+          "tokens": 86.525,
+          "repeat4": 0.0031712972317753827,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 35,
+          "sensitivity": {
+            "0.1": 35,
+            "0.3": 35
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 17,
+          "passed": 17,
+          "both": 8,
+          "layout_passed": 17,
+          "layout_both": 8,
+          "tokens": 99.5,
+          "repeat4": 0.002867131411236107,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 17,
+            "0.3": 17
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 18,
+          "passed": 18,
+          "both": 8,
+          "layout_passed": 18,
+          "layout_both": 8,
+          "tokens": 73.55,
+          "repeat4": 0.003475463052314659,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 18,
+          "sensitivity": {
+            "0.1": 18,
+            "0.3": 18
+          },
+          "eos": 20
+        },
+        "axes": {
+          "ad_video-手部": 2,
+          "ad_video-背景": 2,
+          "ad_video-角度": 2,
+          "ad_video-运动": 0,
+          "ad_video-顺序": 2,
+          "ppt-核对": 1,
+          "ppt-立项": 2,
+          "ppt-金额": 1,
+          "ppt-顺序": 2,
+          "ppt-验收": 2
+        }
+      },
+      "mixed": {
+        "all": {
+          "n": 40,
+          "strict": 38,
+          "compatible": 38,
+          "content": 36,
+          "passed": 34,
+          "both": 14,
+          "layout_passed": 34,
+          "layout_both": 14,
+          "tokens": 84,
+          "repeat4": 0.08673966409559802,
+          "echo": 0,
+          "looping": 7,
+          "filtered": 29,
+          "sensitivity": {
+            "0.1": 23,
+            "0.3": 32
+          },
+          "eos": 39
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 19,
+          "compatible": 19,
+          "content": 18,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 79.9,
+          "repeat4": 0.06576131384476004,
+          "echo": 0,
+          "looping": 2,
+          "filtered": 16,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 16
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 19,
+          "compatible": 19,
+          "content": 18,
+          "passed": 17,
+          "both": 7,
+          "layout_passed": 17,
+          "layout_both": 7,
+          "tokens": 88.1,
+          "repeat4": 0.10771801434643599,
+          "echo": 0,
+          "looping": 5,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 16
+          },
+          "eos": 19
+        },
+        "axes": {
+          "ad_video-手部": 2,
+          "ad_video-背景": 2,
+          "ad_video-角度": 1,
+          "ad_video-运动": 1,
+          "ad_video-顺序": 1,
+          "ppt-核对": 1,
+          "ppt-立项": 2,
+          "ppt-金额": 1,
+          "ppt-顺序": 2,
+          "ppt-验收": 1
+        }
+      }
+    },
+    "ratings": [
+      {
+        "id": "cf-ppt-30-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-30-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-31-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-31-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-32-0",
+        "codes": {
+          "M1": "-",
+          "P6": "c",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-32-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-33-0",
+        "codes": {
+          "M1": "c",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-33-1",
+        "codes": {
+          "M1": "m",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "m",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-34-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-34-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-35-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-35-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-36-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "m"
+        }
+      },
+      {
+        "id": "cf-ppt-36-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-37-0",
+        "codes": {
+          "M1": "c",
+          "P6": "-",
+          "P65": "c",
+          "sft": "c",
+          "dpo": "c",
+          "mixed": "c"
+        }
+      },
+      {
+        "id": "cf-ppt-37-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-38-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-x"
+        }
+      },
+      {
+        "id": "cf-ppt-38-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-39-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ppt-39-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-30-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-30-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-31-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-31-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-32-0",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-32-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-33-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-33-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-34-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-34-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-35-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "c",
+          "dpo": "-",
+          "mixed": "c"
+        }
+      },
+      {
+        "id": "cf-ad_video-35-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-36-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-36-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-37-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "c",
+          "sft": "c",
+          "dpo": "c",
+          "mixed": "-x"
+        }
+      },
+      {
+        "id": "cf-ad_video-37-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-38-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "c",
+          "dpo": "-",
+          "mixed": "c"
+        }
+      },
+      {
+        "id": "cf-ad_video-38-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-39-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "cf-ad_video-39-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      }
+    ],
+    "changes": {
+      "M1": {
+        "P65": [
+          1,
+          2,
+          37
+        ],
+        "P6": [
+          1,
+          3,
+          36
+        ],
+        "sft": [
+          5,
+          3,
+          32
+        ]
+      },
+      "P6": {
+        "P65": [
+          2,
+          1,
+          37
+        ],
+        "P6": [
+          0,
+          0,
+          40
+        ],
+        "sft": [
+          6,
+          2,
+          32
+        ]
+      },
+      "P65": {
+        "P65": [
+          0,
+          0,
+          40
+        ],
+        "P6": [
+          1,
+          2,
+          37
+        ],
+        "sft": [
+          4,
+          1,
+          35
+        ]
+      },
+      "sft": {
+        "P65": [
+          1,
+          4,
+          35
+        ],
+        "P6": [
+          2,
+          6,
+          32
+        ],
+        "sft": [
+          0,
+          0,
+          40
+        ]
+      },
+      "dpo": {
+        "P65": [
+          0,
+          2,
+          38
+        ],
+        "P6": [
+          1,
+          4,
+          35
+        ],
+        "sft": [
+          4,
+          3,
+          33
+        ]
+      },
+      "mixed": {
+        "P65": [
+          1,
+          4,
+          35
+        ],
+        "P6": [
+          2,
+          6,
+          32
+        ],
+        "sft": [
+          1,
+          1,
+          38
+        ]
+      }
+    },
+    "blind": "d89661e6d655f91a6cea2aad76fa15fa3435b9db37b2927ee9417380e3c12387",
+    "hash": "1260ac761bbb021da8fbf973063a65505c63dff12f2ec3916e971d3d7d013dec"
+  },
+  "replay": {
+    "table": {
+      "M1": {
+        "all": {
+          "n": 40,
+          "strict": 32,
+          "compatible": 38,
+          "content": 27,
+          "passed": 25,
+          "both": 0,
+          "layout_passed": 27,
+          "layout_both": 0,
+          "tokens": 86.825,
+          "repeat4": 0.0067638959914924305,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 27,
+          "sensitivity": {
+            "0.1": 27,
+            "0.3": 27
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 12,
+          "compatible": 18,
+          "content": 13,
+          "passed": 11,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 95.3,
+          "repeat4": 0.008458163095591525,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 14,
+          "passed": 14,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 78.35,
+          "repeat4": 0.005069628887393335,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 14
+          },
+          "eos": 20
+        }
+      },
+      "P6": {
+        "all": {
+          "n": 40,
+          "strict": 34,
+          "compatible": 39,
+          "content": 28,
+          "passed": 27,
+          "both": 0,
+          "layout_passed": 28,
+          "layout_both": 0,
+          "tokens": 89,
+          "repeat4": 0.006380666558424503,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 28,
+          "sensitivity": {
+            "0.1": 28,
+            "0.3": 28
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 14,
+          "compatible": 19,
+          "content": 14,
+          "passed": 13,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 100.1,
+          "repeat4": 0.00866502959444635,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 14
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 14,
+          "passed": 14,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 77.9,
+          "repeat4": 0.004096303522402656,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 14,
+            "0.3": 14
+          },
+          "eos": 20
+        }
+      },
+      "P65": {
+        "all": {
+          "n": 40,
+          "strict": 34,
+          "compatible": 38,
+          "content": 27,
+          "passed": 25,
+          "both": 0,
+          "layout_passed": 27,
+          "layout_both": 0,
+          "tokens": 90.1,
+          "repeat4": 0.005384707224854018,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 27,
+          "sensitivity": {
+            "0.1": 27,
+            "0.3": 27
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 14,
+          "compatible": 18,
+          "content": 12,
+          "passed": 10,
+          "both": 0,
+          "layout_passed": 12,
+          "layout_both": 0,
+          "tokens": 99.65,
+          "repeat4": 0.006736349997011548,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 12,
+          "sensitivity": {
+            "0.1": 12,
+            "0.3": 12
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 15,
+          "passed": 15,
+          "both": 0,
+          "layout_passed": 15,
+          "layout_both": 0,
+          "tokens": 80.55,
+          "repeat4": 0.004033064452696489,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 15,
+          "sensitivity": {
+            "0.1": 15,
+            "0.3": 15
+          },
+          "eos": 20
+        }
+      },
+      "sft": {
+        "all": {
+          "n": 40,
+          "strict": 39,
+          "compatible": 39,
+          "content": 30,
+          "passed": 29,
+          "both": 0,
+          "layout_passed": 29,
+          "layout_both": 0,
+          "tokens": 66.025,
+          "repeat4": 0.09461443117283523,
+          "echo": 8,
+          "looping": 6,
+          "filtered": 17,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 20
+          },
+          "eos": 39
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 12,
+          "passed": 12,
+          "both": 0,
+          "layout_passed": 12,
+          "layout_both": 0,
+          "tokens": 59.1,
+          "repeat4": 0.07905147093091382,
+          "echo": 6,
+          "looping": 2,
+          "filtered": 5,
+          "sensitivity": {
+            "0.1": 4,
+            "0.3": 6
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 19,
+          "compatible": 19,
+          "content": 18,
+          "passed": 17,
+          "both": 0,
+          "layout_passed": 17,
+          "layout_both": 0,
+          "tokens": 72.95,
+          "repeat4": 0.11017739141475666,
+          "echo": 2,
+          "looping": 4,
+          "filtered": 12,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 14
+          },
+          "eos": 19
+        }
+      },
+      "dpo": {
+        "all": {
+          "n": 40,
+          "strict": 33,
+          "compatible": 39,
+          "content": 26,
+          "passed": 25,
+          "both": 0,
+          "layout_passed": 26,
+          "layout_both": 0,
+          "tokens": 86.525,
+          "repeat4": 0.0046619001085869026,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 26,
+          "sensitivity": {
+            "0.1": 26,
+            "0.3": 26
+          },
+          "eos": 40
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 13,
+          "compatible": 19,
+          "content": 13,
+          "passed": 12,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 97.75,
+          "repeat4": 0.005439113798565787,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 13,
+          "passed": 13,
+          "both": 0,
+          "layout_passed": 13,
+          "layout_both": 0,
+          "tokens": 75.3,
+          "repeat4": 0.003884686418608019,
+          "echo": 0,
+          "looping": 0,
+          "filtered": 13,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 13
+          },
+          "eos": 20
+        }
+      },
+      "mixed": {
+        "all": {
+          "n": 40,
+          "strict": 38,
+          "compatible": 38,
+          "content": 34,
+          "passed": 32,
+          "both": 0,
+          "layout_passed": 32,
+          "layout_both": 0,
+          "tokens": 77.075,
+          "repeat4": 0.09969184013470099,
+          "echo": 8,
+          "looping": 7,
+          "filtered": 20,
+          "sensitivity": {
+            "0.1": 13,
+            "0.3": 24
+          },
+          "eos": 38
+        },
+        "ppt": {
+          "n": 20,
+          "strict": 20,
+          "compatible": 20,
+          "content": 14,
+          "passed": 14,
+          "both": 0,
+          "layout_passed": 14,
+          "layout_both": 0,
+          "tokens": 60.1,
+          "repeat4": 0.06429209787107558,
+          "echo": 7,
+          "looping": 2,
+          "filtered": 6,
+          "sensitivity": {
+            "0.1": 4,
+            "0.3": 7
+          },
+          "eos": 20
+        },
+        "ad_video": {
+          "n": 20,
+          "strict": 18,
+          "compatible": 18,
+          "content": 20,
+          "passed": 18,
+          "both": 0,
+          "layout_passed": 18,
+          "layout_both": 0,
+          "tokens": 94.05,
+          "repeat4": 0.1350915823983264,
+          "echo": 1,
+          "looping": 5,
+          "filtered": 14,
+          "sensitivity": {
+            "0.1": 9,
+            "0.3": 17
+          },
+          "eos": 18
+        }
+      }
+    },
+    "ratings": [
+      {
+        "id": "unseen-ppt-0",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "m",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-1",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "f"
+        }
+      },
+      {
+        "id": "unseen-ppt-2",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-3",
+        "codes": {
+          "M1": "-x",
+          "P6": "-x",
+          "P65": "-x",
+          "sft": "-",
+          "dpo": "-x",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-4",
+        "codes": {
+          "M1": "m",
+          "P6": "-",
+          "P65": "m",
+          "sft": "-",
+          "dpo": "m",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-5",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-6",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "f"
+        }
+      },
+      {
+        "id": "unseen-ppt-7",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-8",
+        "codes": {
+          "M1": "-",
+          "P6": "f",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "m"
+        }
+      },
+      {
+        "id": "unseen-ppt-9",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "m",
+          "dpo": "f",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-10",
+        "codes": {
+          "M1": "-x",
+          "P6": "-",
+          "P65": "-x",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "f"
+        }
+      },
+      {
+        "id": "unseen-ppt-11",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "f",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-12",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-13",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "m"
+        }
+      },
+      {
+        "id": "unseen-ppt-14",
+        "codes": {
+          "M1": "fm",
+          "P6": "-",
+          "P65": "f",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-15",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "f",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-16",
+        "codes": {
+          "M1": "fc",
+          "P6": "fc",
+          "P65": "fc",
+          "sft": "f",
+          "dpo": "f",
+          "mixed": "f"
+        }
+      },
+      {
+        "id": "unseen-ppt-17",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-18",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ppt-19",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "m",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-0",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-1",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-2",
+        "codes": {
+          "M1": "-",
+          "P6": "c",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-3",
+        "codes": {
+          "M1": "f",
+          "P6": "f",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "f",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-4",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-5",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-6",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "m",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-7",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-8",
+        "codes": {
+          "M1": "f",
+          "P6": "-",
+          "P65": "f",
+          "sft": "-",
+          "dpo": "f",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-9",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-x"
+        }
+      },
+      {
+        "id": "unseen-ad_video-10",
+        "codes": {
+          "M1": "fc",
+          "P6": "fc",
+          "P65": "fc",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-11",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-x",
+          "dpo": "-",
+          "mixed": "-x"
+        }
+      },
+      {
+        "id": "unseen-ad_video-12",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-13",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-14",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-15",
+        "codes": {
+          "M1": "c",
+          "P6": "c",
+          "P65": "c",
+          "sft": "-",
+          "dpo": "c",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-16",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-17",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-18",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      },
+      {
+        "id": "unseen-ad_video-19",
+        "codes": {
+          "M1": "-",
+          "P6": "-",
+          "P65": "-",
+          "sft": "-",
+          "dpo": "-",
+          "mixed": "-"
+        }
+      }
+    ],
+    "changes": {
+      "M1": {
+        "P65": [
+          1,
+          1,
+          38
+        ],
+        "P6": [
+          2,
+          4,
+          34
+        ],
+        "sft": [
+          6,
+          10,
+          24
+        ]
+      },
+      "P6": {
+        "P65": [
+          5,
+          3,
+          32
+        ],
+        "P6": [
+          0,
+          0,
+          40
+        ],
+        "sft": [
+          5,
+          7,
+          28
+        ]
+      },
+      "P65": {
+        "P65": [
+          0,
+          0,
+          40
+        ],
+        "P6": [
+          3,
+          5,
+          32
+        ],
+        "sft": [
+          6,
+          10,
+          24
+        ]
+      },
+      "sft": {
+        "P65": [
+          10,
+          6,
+          24
+        ],
+        "P6": [
+          7,
+          5,
+          28
+        ],
+        "sft": [
+          0,
+          0,
+          40
+        ]
+      },
+      "dpo": {
+        "P65": [
+          3,
+          3,
+          34
+        ],
+        "P6": [
+          1,
+          3,
+          36
+        ],
+        "sft": [
+          6,
+          10,
+          24
+        ]
+      },
+      "mixed": {
+        "P65": [
+          11,
+          4,
+          25
+        ],
+        "P6": [
+          9,
+          4,
+          27
+        ],
+        "sft": [
+          5,
+          2,
+          33
+        ]
+      }
+    },
+    "blind": "703f4b7229e5c5ebfd468986559d82160aac4f3c0a27267f2422e5b7243d555c",
+    "hash": "cd30d3b6d124079d8b7177cedb9ad64e3b6d8df482cb38f1e490ad86b75b02c4"
+  }
+}

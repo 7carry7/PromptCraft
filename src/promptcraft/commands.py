@@ -9,8 +9,18 @@ def options(cmds):
             p.add_argument("stage", choices=["sft", "dpo"])
             p.add_argument("--snapshot", type=Path, required=True)
             p.add_argument("--sft", type=Path)
+            p.add_argument("--init-sft", type=Path, help="以已有 M1 为初始权重继续 SFT 一轮")
+            p.add_argument("--counterfactual", action="store_true", help="验证合成反向配对后进行正文 DPO")
             p.add_argument("--resume", type=Path)
             p.add_argument("--overfit", action="store_true")
+            p.add_argument("--body-only", action="store_true", help="仅监督按编号输出的正文")
+            p.add_argument("--sft-lr", type=float, help="SFT 初始学习率")
+            p.add_argument("--dpo-lr", type=float)
+            p.add_argument("--dpo-beta", type=float)
+            p.add_argument("--dpo-epochs", type=int, help="按指定轮数训练，导出末轮用于对照")
+            p.add_argument(
+                "--probe-per-scene", type=int, help="仅限制生成与重载探针，不影响全量验证损失"
+            )
             p.add_argument("--base", choices=["qwen4", "qwen17"], default="qwen4")
         else:
             p.add_argument("input", type=Path)

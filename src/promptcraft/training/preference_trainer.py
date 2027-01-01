@@ -9,19 +9,23 @@ from safetensors.torch import load_file
 from trl import DPOTrainer
 
 from ..data.pipeline import read, digest
+from ..data.body import PROTOCOL
 from ..generators.runtime import identity
 from .dataset import snapshot
 
 
-def source(run, key, pairs):
+def source(run, key, pairs, *, counterfactual=False):
     log = json.loads((run / "metrics.json").read_text("utf8"))
     dest = run / "adapter"
     info = json.loads((dest / "manifest.json").read_text("utf8"))
+    expected = {**identity(key), "version": "M1"}
+    if log.get("protocol") == PROTOCOL:
+        expected["protocol"] = PROTOCOL
     if (
         log["status"] != "passed"
         or log["stage"] != "sft"
         or log["overfit"]
-        or info != {**identity(key), "version": "M1"}
+        or info != expected
         or not log["best"]
         or digest(dest / "adapter_model.safetensors") != log["weights"]
         or digest(Path(log["best"]) / "adapter_model.safetensors") != log["weights"]
@@ -36,7 +40,7 @@ def source(run, key, pairs):
         if groups.get(m["group_id"], m["split"]) != m["split"]:
             raise ValueError("偏好对与 SFT 跨集")
         if (
-            m.get("template") != "M1-" + log["weights"]
+            m.get("template") != ("counterfactual-v1" if counterfactual else "M1-" + log["weights"])
             or not m["reason"].strip()
             or not {"preference-text", "preference-product"}.intersection(m["tags"])
         ):

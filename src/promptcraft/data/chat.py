@@ -72,7 +72,26 @@ def completion(req, base, result):
     return [{"role": "assistant", "content": compact(body)}]
 
 
-def merge(req, base, data):
+_LAYOUT = re.compile(
+    r"(?:图表|插图|图片|照片|表格|标题|正文|留白)(?:区域|区)?"
+    r"(?:占(?:据)?(?:页面|版面|幻灯片)(?:宽度|高度|面积)?(?:的)?|"
+    r"(?:置于|放在|位于)(?:页面)?(?:左侧|右侧|上方|下方|中央)[，,]占比)"
+    r"(?:约|为)?\s*$"
+)
+
+
+def layout_ratio(text, match):
+    """Only PPT geometry with a named layout element, never a bare percentage."""
+    value = match.group().rstrip("%％").strip()
+    return (
+        match.group().endswith(("%", "％"))
+        and bool(_LAYOUT.search(text[:match.start()]))
+        and bool(re.fullmatch(r"\d+(?:\.\d+)?", value))
+        and 0 < float(value) <= 100
+    )
+
+
+def merge(req, base, data, *, allow_layout=True):
     if (
         not isinstance(data, dict)
         or not {"status", "global", "blocks", "questions", "assumptions", "notes"} <= data.keys()
@@ -93,7 +112,11 @@ def merge(req, base, data):
         r"(?:文献|引用)?\[\d+\]|\d+(?:\.\d+)?\s*(?:%|％|小时|元|例|人次|万元|毫克|mmHg)|"
         r"(?:通过|获得)(?:ISO|CE|FDA|国家)[^，。\n]{0,12}认证)", re.I)
     for b in answer.blocks:
-        for claim in claims.findall(b.title + "\n" + b.text):
+        text = b.title + "\n" + b.text
+        for match in claims.finditer(text):
+            claim = match.group()
+            if allow_layout and req.scene == "ppt" and layout_ratio(text, match):
+                continue
             if claim not in source:
                 raise ValueError(f"{b.id} 有无来源数据或引用 {claim}，请仅写取证要求，缺失处标待核实")
     out = base.model_copy(deep=True)
